@@ -10,7 +10,7 @@ import {
   TrendingUp,
   Zap,
 } from "lucide-react";
-import type { ActiveLotView, ValuationSnapshotView } from "@/types/auction";
+import type { ActiveLotView, PlayerView, ValuationSnapshotView } from "@/types/auction";
 import {
   formatINR,
   heatBadgeStyle,
@@ -21,34 +21,85 @@ import {
 interface Props {
   activeLot: ActiveLotView | null;
   valuation: ValuationSnapshotView | null;
+  players: PlayerView[];
   targetFranchise: string;
   onOpenNextLot: () => void;
+  onOpenSpecificLot: (playerId: string) => void;
 }
 
 export function LivePodiumHUD({
   activeLot,
   valuation,
+  players,
   targetFranchise,
   onOpenNextLot,
+  onOpenSpecificLot,
 }: Props) {
   if (!activeLot || !valuation) {
+    const upNext = players
+      .filter((p) => p.auction_status === "UPCOMING" || p.auction_status === "RECALLED")
+      .slice(0, 6);
+
     return (
-      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-8 text-center">
-        <div className="mx-auto mb-3 flex h-12 w-12 items-center justify-center rounded-full bg-slate-800 text-slate-400">
-          <Gavel className="h-6 w-6" />
+      <div className="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+        <div className="flex flex-wrap items-center justify-between gap-3">
+          <div className="flex items-center gap-3">
+            <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-slate-800 text-slate-400">
+              <Gavel className="h-5 w-5" />
+            </div>
+            <div>
+              <h2 className="text-lg font-semibold text-slate-100">
+                Auction Podium Standby — Up Next (Shared Pool)
+              </h2>
+              <p className="text-xs text-slate-400">
+                Press{" "}
+                <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-200">
+                  N
+                </kbd>
+                , pick any player below, or click <strong>Run</strong> in Dry-Run Sim.
+              </p>
+            </div>
+          </div>
+          <button
+            onClick={onOpenNextLot}
+            className="inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white transition hover:bg-emerald-500"
+          >
+            Open Next Lot <ArrowRight className="h-4 w-4" />
+          </button>
         </div>
-        <h2 className="text-lg font-semibold text-slate-100">
-          Auction Podium Standby
-        </h2>
-        <p className="mt-1 text-sm text-slate-400">
-          No player currently on the hammer. Press <kbd className="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-200">N</kbd> or start the 282-player Replay Simulator to launch live analytics.
-        </p>
-        <button
-          onClick={onOpenNextLot}
-          className="mt-4 inline-flex items-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-500"
-        >
-          Open Next Lot <ArrowRight className="h-4 w-4" />
-        </button>
+
+        {upNext.length > 0 && (
+          <div className="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+            {upNext.map((p) => (
+              <div
+                key={p.id}
+                className="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2"
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-1.5">
+                    <span className="font-mono text-[11px] text-slate-500">
+                      #{p.lot_number}
+                    </span>
+                    <span className="truncate text-sm font-semibold text-white">
+                      {p.full_name}
+                    </span>
+                  </div>
+                  <div className="text-[11px] text-slate-400">
+                    {p.set_code} · {p.primary_role} ·{" "}
+                    {p.is_overseas ? p.nationality.slice(0, 3).toUpperCase() : "IND"} ·
+                    Base {formatINR(p.base_price_lakhs)}
+                  </div>
+                </div>
+                <button
+                  onClick={() => onOpenSpecificLot(p.id)}
+                  className="ml-2 shrink-0 rounded bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-600 hover:text-white"
+                >
+                  Open
+                </button>
+              </div>
+            ))}
+          </div>
+        )}
       </div>
     );
   }
