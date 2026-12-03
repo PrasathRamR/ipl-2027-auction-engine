@@ -6,6 +6,7 @@ import { useAuctionStream } from "@/hooks/useAuctionStream";
 import { LivePodiumHUD } from "@/components/LivePodiumHUD";
 import { FranchiseMatrix } from "@/components/FranchiseMatrix";
 import { ScarcityRadar } from "@/components/ScarcityRadar";
+import { SquadViewer } from "@/components/SquadViewer";
 import { OperatorConsole } from "@/components/OperatorConsole";
 import { ReplayControls } from "@/components/ReplayControls";
 import { formatINR } from "@/lib/format";
@@ -21,19 +22,22 @@ export default function WarRoomPage() {
     players,
     connected,
     error,
+    toasts,
     clearError,
     replayStatus,
     commands,
   } = useAuctionStream("RCB");
 
-  const [tab, setTab] = useState<"matrix" | "scarcity">("matrix");
+  const [tab, setTab] = useState<"matrix" | "squad" | "scarcity">("matrix");
   const [nameInput, setNameInput] = useState("");
   const [editingName, setEditingName] = useState(false);
 
   const showNameModal = nameReady && (!userName || editingName);
+  const selectedFranchiseObj = state?.franchises.find((f) => f.code === franchise);
 
   return (
     <div className="min-h-screen bg-slate-950 text-slate-100">
+      {/* Name-Only Multiplayer Join Modal */}
       {showNameModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/85 p-4 backdrop-blur-sm">
           <div className="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
@@ -65,12 +69,25 @@ export default function WarRoomPage() {
                 type="submit"
                 className="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white hover:bg-emerald-500"
               >
-                Enter Shared Auction Room
+                Enter Shared Auction Room →
               </button>
             </form>
           </div>
         </div>
       )}
+
+      {/* Live Teammate Action Toasts */}
+      <div className="pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col gap-2">
+        {toasts.map((t) => (
+          <div
+            key={t.id}
+            className="rounded-lg border border-slate-700 bg-slate-900/95 px-3.5 py-2 text-xs text-slate-100 shadow-xl"
+          >
+            <strong className="text-emerald-300">{t.actor}</strong> {t.text}
+          </div>
+        ))}
+      </div>
+
       {/* Top Bar */}
       <header className="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
         <div className="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3">
@@ -82,7 +99,7 @@ export default function WarRoomPage() {
               <h1 className="text-base font-bold tracking-tight text-white">
                 IPL 2027 Auction War-Room Engine
               </h1>
-              <div className="flex items-center gap-2 text-xs text-slate-400">
+              <div className="flex flex-wrap items-center gap-2 text-xs text-slate-400">
                 <span>Dec 16, 2026 · ITC Grand Goa</span>
                 <span>•</span>
                 <span className="font-mono">SEQ #{state?.seq_id ?? 0}</span>
@@ -94,14 +111,30 @@ export default function WarRoomPage() {
                 >
                   {connected ? (
                     <>
-                      <Wifi className="h-3 w-3" /> Live Stream
+                      <Wifi className="h-3 w-3" /> Live Sync
                     </>
                   ) : (
                     <>
-                      <WifiOff className="h-3 w-3" /> Reconnecting
+                      <WifiOff className="h-3 w-3" /> Syncing...
                     </>
                   )}
                 </span>
+                {state?.storage_mode && (
+                  <>
+                    <span>•</span>
+                    <span
+                      className={`rounded px-1.5 py-0.5 font-mono text-[10px] ${
+                        state.storage_mode === "upstash_redis"
+                          ? "bg-emerald-500/15 text-emerald-300"
+                          : "bg-amber-500/15 text-amber-300"
+                      }`}
+                    >
+                      {state.storage_mode === "upstash_redis"
+                        ? "Shared Cloud Redis"
+                        : "Local Store"}
+                    </span>
+                  </>
+                )}
               </div>
             </div>
           </div>
@@ -117,7 +150,6 @@ export default function WarRoomPage() {
               You: <span className="font-semibold text-white">{userName || "Guest"}</span>
             </button>
 
-            {/* Franchise War-Room Selector */}
             <div className="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5">
               <span className="text-[11px] font-semibold uppercase text-slate-400">
                 War Room:
@@ -196,7 +228,6 @@ export default function WarRoomPage() {
           </div>
         )}
 
-        {/* Global Summary KPI Strip */}
         {state && (
           <div className="grid grid-cols-2 gap-3 sm:grid-cols-5">
             <div className="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
@@ -212,7 +243,9 @@ export default function WarRoomPage() {
               </div>
             </div>
             <div className="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
-              <div className="text-[11px] uppercase text-slate-400">Players Sold / Unsold</div>
+              <div className="text-[11px] uppercase text-slate-400">
+                Players Sold / Unsold
+              </div>
               <div className="font-mono text-lg font-bold text-slate-100">
                 {state.auction_summary.sold_count}{" "}
                 <span className="text-sm font-normal text-slate-400">
@@ -242,18 +275,20 @@ export default function WarRoomPage() {
           </div>
         )}
 
-        {/* Primary Grid: Left 8 cols (Podium + Matrix/Scarcity) | Right 4 cols (Operator Console) */}
         <div className="grid grid-cols-1 gap-4 xl:grid-cols-12">
           <div className="space-y-4 xl:col-span-8">
             <LivePodiumHUD
               activeLot={state?.active_lot ?? null}
               valuation={state?.active_valuation ?? null}
+              players={players}
               targetFranchise={franchise}
               onOpenNextLot={() => commands.openNextLot().catch(() => {})}
+              onOpenSpecificLot={(id) =>
+                commands.openSpecificLot(id).catch(() => {})
+              }
             />
 
-            {/* Secondary Tabs */}
-            <div className="flex items-center gap-2 border-b border-slate-800 pb-2">
+            <div className="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2">
               <button
                 onClick={() => setTab("matrix")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
@@ -265,6 +300,16 @@ export default function WarRoomPage() {
                 10-Franchise Gap Matrix
               </button>
               <button
+                onClick={() => setTab("squad")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === "squad"
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-900 text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                Existing &amp; Live Squad
+              </button>
+              <button
                 onClick={() => setTab("scarcity")}
                 className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
                   tab === "scarcity"
@@ -272,7 +317,7 @@ export default function WarRoomPage() {
                     : "bg-slate-900 text-slate-400 hover:text-slate-200"
                 }`}
               >
-                Scarcity Radar & 282-Player Pool
+                Scarcity Radar &amp; 282-Player Pool
               </button>
             </div>
 
@@ -282,6 +327,9 @@ export default function WarRoomPage() {
                 selectedFranchise={franchise}
                 onSelectFranchise={switchFranchise}
               />
+            )}
+            {state && tab === "squad" && (
+              <SquadViewer franchise={selectedFranchiseObj} players={players} />
             )}
             {state && tab === "scarcity" && (
               <ScarcityRadar

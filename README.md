@@ -16,7 +16,16 @@ Real-time franchise war-room analytics engine, MILP squad/budget optimizer, and 
   - Stochastic **282-Player Replay Simulator** (`1x`–`20x` speed, step/pause/reset) for pre-auction dry runs.
   - Configurable **External Webhook / HTTP Polling Adapter** (`/api/feeds/webhook`, `/api/feeds/poll/start`).
 
-## Quick Start (Docker Compose — Recommended)
+## Deploy Free on Vercel (Full-Stack Next.js + Multiplayer)
+
+The `frontend/` directory is a complete standalone Next.js App Router application containing the full TypeScript IPL 2027 rules engine, event-sourced reducer, scarcity radar, budget optimizer, replay simulator, official 282 auction players, and 184 retained/traded players.
+
+1. Go to [vercel.com/new](https://vercel.com/new) and import `PrasathRamR/ipl-2027-auction-engine`.
+2. Set **Root Directory** to `frontend`.
+3. Click **Deploy** (works immediately on the \$0 Hobby plan).
+4. For **persistent shared multiplayer state across all teammates**, open your Vercel project → **Storage** → **Browse Marketplace** → attach **Upstash for Redis (Free tier)**. Vercel automatically injects `UPSTASH_REDIS_REST_URL` and `UPSTASH_REDIS_REST_TOKEN` (redeploy once and the top bar badge switches from `Local Store` to `Shared Cloud Redis`).
+
+## Quick Start (Docker Compose — Python + Postgres + Redis)
 
 ```bash
 cp .env.example .env

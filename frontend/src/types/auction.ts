@@ -3,6 +3,42 @@ export type BidHeat = "STEAL" | "UNDERVALUED" | "FAIR" | "STRETCH" | "OVERPAY";
 export type RecommendationAction = "STRONG_BUY" | "BID" | "CAUTION" | "WALK_AWAY" | "INELIGIBLE";
 export type ThreatLevel = "HIGH" | "MEDIUM" | "LOW" | "OUT";
 export type FeedHealthStatus = "LIVE" | "DEGRADED" | "IDLE" | "OFFLINE";
+export type EventType =
+  | "LOT_OPENED"
+  | "BID_PLACED"
+  | "PLAYER_SOLD"
+  | "PLAYER_UNSOLD"
+  | "LOT_RECALLED_ACCELERATED"
+  | "EVENT_VOIDED"
+  | "EVENT_CORRECTED";
+
+export type FeedSource =
+  | "operator_console"
+  | "replay_simulator"
+  | "external_api"
+  | "external_webhook";
+
+export interface BidIncrementSlab {
+  up_to_lakhs: number;
+  increment_lakhs: number;
+}
+
+export interface AuctionConfigData {
+  season_code: string;
+  auction_name: string;
+  auction_date: string;
+  venue: string;
+  purse_cap_lakhs: number;
+  min_squad_size: number;
+  max_squad_size: number;
+  max_overseas: number;
+  min_base_price_lakhs: number;
+  rtm_enabled: boolean;
+  impact_player_enabled: boolean;
+  bid_increment_slabs: BidIncrementSlab[];
+  archetypes: string[];
+  ideal_starter_targets: Record<string, number>;
+}
 
 export interface PlayerMetricsView {
   vorp_overall: number;
@@ -11,6 +47,17 @@ export interface PlayerMetricsView {
   death_impact: number;
   availability_factor: number;
   intrinsic_value_lakhs: number;
+}
+
+export interface RetainedPlayerView {
+  full_name: string;
+  nationality: string;
+  is_overseas: boolean;
+  primary_role: string;
+  acquisition_type: string;
+  is_captain: boolean;
+  vorp_overall: number;
+  tactical_archetypes: Record<string, number>;
 }
 
 export interface PlayerView {
@@ -30,6 +77,10 @@ export interface PlayerView {
   sold_to_franchise: string | null;
   sold_price_lakhs: number | null;
   metrics: PlayerMetricsView;
+  age?: number | null;
+  batting_hand?: string;
+  bowling_style?: string;
+  prev_team_2026?: string;
 }
 
 export interface FranchiseStateView {
@@ -49,6 +100,7 @@ export interface FranchiseStateView {
   venue_profile_weights: Record<string, number>;
   archetype_coverage: Record<string, number>;
   archetype_gap_urgency: Record<string, number>;
+  retained_players: RetainedPlayerView[];
   acquired_player_ids: string[];
 }
 
@@ -145,11 +197,24 @@ export interface ScarcityRadarView {
   archetypes: ArchetypeScarcityItem[];
 }
 
+export interface AuctionEventDraft {
+  event_id?: string;
+  event_type: EventType;
+  source?: FeedSource;
+  source_priority?: number;
+  actor_name?: string | null;
+  occurred_at?: string;
+  player_id?: string | null;
+  franchise_code?: string | null;
+  supersedes_event_id?: string | null;
+  payload?: Record<string, unknown>;
+}
+
 export interface AuctionEventRecord {
   seq_id: number;
   event_id: string;
-  event_type: string;
-  source: string;
+  event_type: EventType;
+  source: FeedSource;
   source_priority: number;
   actor_name: string | null;
   occurred_at: string;
@@ -200,6 +265,7 @@ export interface AuctionSummary {
 export interface WarRoomState {
   seq_id: number;
   target_franchise_code: string;
+  storage_mode?: "upstash_redis" | "local_fallback";
   active_lot: ActiveLotView | null;
   active_valuation: ValuationSnapshotView | null;
   franchises: FranchiseStateView[];
