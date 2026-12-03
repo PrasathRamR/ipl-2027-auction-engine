@@ -1,0 +1,2396 @@
+{
+  "CSK": [
+    {
+      "full_name": "Ruturaj Gaikwad",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 8.8,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.9,
+        "ANCHOR_TOP": 0.92
+      }
+    },
+    {
+      "full_name": "Sanju Samson",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.92,
+        "PP_OPENER": 0.8,
+        "SPIN_BASHER_MID": 0.78
+      }
+    },
+    {
+      "full_name": "Shivam Dube",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.94,
+        "FINISHER": 0.72,
+        "PACE_AR": 0.42
+      }
+    },
+    {
+      "full_name": "Noor Ahmad",
+      "nationality": "Afghanistan",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.7,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.95
+      }
+    },
+    {
+      "full_name": "Rahul Chahar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.3,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.76
+      }
+    },
+    {
+      "full_name": "Mukesh Choudhary",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.9,
+      "tactical_archetypes": {
+        "PP_PACER": 0.74
+      }
+    },
+    {
+      "full_name": "Anshul Kamboj",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.1,
+      "tactical_archetypes": {
+        "PP_PACER": 0.72,
+        "PACE_AR": 0.55
+      }
+    },
+    {
+      "full_name": "Ayush Mhatre",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.74
+      }
+    },
+    {
+      "full_name": "Shreyas Gopal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.6,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.68
+      }
+    },
+    {
+      "full_name": "Sarfaraz Khan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.7,
+        "ANCHOR_TOP": 0.62
+      }
+    },
+    {
+      "full_name": "Urvil Patel",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.7,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.66,
+        "PP_OPENER": 0.7
+      }
+    },
+    {
+      "full_name": "Kartik Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.52,
+        "FINISHER": 0.48
+      }
+    },
+    {
+      "full_name": "Ramakrishna Ghosh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.5,
+      "tactical_archetypes": {
+        "PACE_AR": 0.48
+      }
+    },
+    {
+      "full_name": "Gurjapneet Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.4,
+      "tactical_archetypes": {
+        "PP_PACER": 0.64,
+        "DEATH_PACER": 0.45
+      }
+    },
+    {
+      "full_name": "Akeal Hosein",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.8,
+        "SPIN_AR": 0.52
+      }
+    },
+    {
+      "full_name": "Dewald Brevis",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.84,
+        "FINISHER": 0.68
+      }
+    },
+    {
+      "full_name": "Jamie Overton",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "PACE_AR": 0.76,
+        "FINISHER": 0.7,
+        "DEATH_PACER": 0.48
+      }
+    },
+    {
+      "full_name": "Jack Edwards",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 6.9,
+      "tactical_archetypes": {
+        "PACE_AR": 0.68,
+        "PP_PACER": 0.5
+      }
+    },
+    {
+      "full_name": "Liam Livingstone",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "FINISHER": 0.85,
+        "SPIN_BASHER_MID": 0.82,
+        "SPIN_AR": 0.65
+      }
+    }
+  ],
+  "MI": [
+    {
+      "full_name": "Rohit Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.88,
+        "ANCHOR_TOP": 0.72
+      }
+    },
+    {
+      "full_name": "Suryakumar Yadav",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.5,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.98,
+        "FINISHER": 0.84
+      }
+    },
+    {
+      "full_name": "Jasprit Bumrah",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.8,
+      "tactical_archetypes": {
+        "DEATH_PACER": 1.0,
+        "PP_PACER": 0.94
+      }
+    },
+    {
+      "full_name": "Tilak Varma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.8,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.88,
+        "ANCHOR_TOP": 0.84,
+        "FINISHER": 0.62
+      }
+    },
+    {
+      "full_name": "Naman Dhir",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "FINISHER": 0.78,
+        "SPIN_BASHER_MID": 0.7,
+        "SPIN_AR": 0.42
+      }
+    },
+    {
+      "full_name": "Arshdeep Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 9.1,
+      "tactical_archetypes": {
+        "PP_PACER": 0.92,
+        "DEATH_PACER": 0.9
+      }
+    },
+    {
+      "full_name": "Shardul Thakur",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.3,
+      "tactical_archetypes": {
+        "PACE_AR": 0.72,
+        "DEATH_PACER": 0.52
+      }
+    },
+    {
+      "full_name": "Quinton de Kock",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.88,
+        "PP_OPENER": 0.88
+      }
+    },
+    {
+      "full_name": "Will Jacks",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.82,
+        "SPIN_BASHER_MID": 0.76,
+        "SPIN_AR": 0.58
+      }
+    },
+    {
+      "full_name": "Sherfane Rutherford",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "FINISHER": 0.84,
+        "SPIN_BASHER_MID": 0.6
+      }
+    },
+    {
+      "full_name": "Ryan Rickelton",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.1,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.84,
+        "PP_OPENER": 0.82
+      }
+    },
+    {
+      "full_name": "Mitchell Santner",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.88,
+        "QUALITY_SPINNER": 0.84
+      }
+    },
+    {
+      "full_name": "Ashwani Kumar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.7,
+      "tactical_archetypes": {
+        "PP_PACER": 0.66,
+        "DEATH_PACER": 0.56
+      }
+    },
+    {
+      "full_name": "Raghu Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.54
+      }
+    },
+    {
+      "full_name": "Raj Bawa",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.2,
+      "tactical_archetypes": {
+        "PACE_AR": 0.58
+      }
+    },
+    {
+      "full_name": "Corbin Bosch",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.2,
+      "tactical_archetypes": {
+        "PACE_AR": 0.72,
+        "DEATH_PACER": 0.58
+      }
+    }
+  ],
+  "RCB": [
+    {
+      "full_name": "Virat Kohli",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.3,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.9,
+        "ANCHOR_TOP": 0.96
+      }
+    },
+    {
+      "full_name": "Rajat Patidar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 8.7,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.94,
+        "ANCHOR_TOP": 0.7
+      }
+    },
+    {
+      "full_name": "Devdutt Padikkal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.4,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.76,
+        "PP_OPENER": 0.66
+      }
+    },
+    {
+      "full_name": "Jitesh Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.0,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.84,
+        "FINISHER": 0.82
+      }
+    },
+    {
+      "full_name": "Krunal Pandya",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.0,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.84,
+        "QUALITY_SPINNER": 0.72
+      }
+    },
+    {
+      "full_name": "Bhuvneshwar Kumar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "PP_PACER": 0.9,
+        "DEATH_PACER": 0.68
+      }
+    },
+    {
+      "full_name": "Venkatesh Iyer",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.1,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.8,
+        "PACE_AR": 0.62,
+        "PP_OPENER": 0.62
+      }
+    },
+    {
+      "full_name": "Yash Dayal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.8,
+        "DEATH_PACER": 0.76
+      }
+    },
+    {
+      "full_name": "Suyash Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.8
+      }
+    },
+    {
+      "full_name": "Rasikh Dar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.3,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.76,
+        "PP_PACER": 0.54
+      }
+    },
+    {
+      "full_name": "Abhinandan Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.54
+      }
+    },
+    {
+      "full_name": "Vicky Ostwal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.2,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.58,
+        "QUALITY_SPINNER": 0.56
+      }
+    },
+    {
+      "full_name": "Kanishk Chouhan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.6,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.5
+      }
+    },
+    {
+      "full_name": "Phil Salt",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.94,
+        "WK_BATTER": 0.84
+      }
+    },
+    {
+      "full_name": "Tim David",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "FINISHER": 0.94,
+        "SPIN_BASHER_MID": 0.62
+      }
+    },
+    {
+      "full_name": "Josh Hazlewood",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.2,
+      "tactical_archetypes": {
+        "PP_PACER": 0.94,
+        "DEATH_PACER": 0.88
+      }
+    },
+    {
+      "full_name": "Romario Shepherd",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PACE_AR": 0.76,
+        "FINISHER": 0.82,
+        "DEATH_PACER": 0.52
+      }
+    },
+    {
+      "full_name": "Nuwan Thushara",
+      "nationality": "Sri Lanka",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.84,
+        "PP_PACER": 0.7
+      }
+    },
+    {
+      "full_name": "Jordan Cox",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.2,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.72,
+        "SPIN_BASHER_MID": 0.66
+      }
+    },
+    {
+      "full_name": "Jacob Duffy",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "PP_PACER": 0.78,
+        "DEATH_PACER": 0.62
+      }
+    }
+  ],
+  "KKR": [
+    {
+      "full_name": "Rinku Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.7,
+      "tactical_archetypes": {
+        "FINISHER": 0.94,
+        "SPIN_BASHER_MID": 0.72
+      }
+    },
+    {
+      "full_name": "Angkrish Raghuvanshi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.78,
+        "PP_OPENER": 0.7
+      }
+    },
+    {
+      "full_name": "Ramandeep Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "FINISHER": 0.8,
+        "PACE_AR": 0.62
+      }
+    },
+    {
+      "full_name": "Harshit Rana",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.84,
+        "PP_PACER": 0.78
+      }
+    },
+    {
+      "full_name": "Vaibhav Arora",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "PP_PACER": 0.82
+      }
+    },
+    {
+      "full_name": "Varun Chakaravarthy",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.3,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.98
+      }
+    },
+    {
+      "full_name": "Manish Pandey",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.6,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.66
+      }
+    },
+    {
+      "full_name": "Anukul Roy",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.68,
+        "QUALITY_SPINNER": 0.58
+      }
+    },
+    {
+      "full_name": "Kartik Tyagi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.7,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.66,
+        "PP_PACER": 0.58
+      }
+    },
+    {
+      "full_name": "Prashant Solanki",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.2,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.6
+      }
+    },
+    {
+      "full_name": "Sarthak Ranjan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.6,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.5
+      }
+    },
+    {
+      "full_name": "Saurabh Dubey",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.7,
+      "tactical_archetypes": {
+        "PP_PACER": 0.52
+      }
+    },
+    {
+      "full_name": "Sunil Narine",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.4,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.96,
+        "SPIN_AR": 0.94,
+        "PP_OPENER": 0.86
+      }
+    },
+    {
+      "full_name": "Cameron Green",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "PACE_AR": 0.92,
+        "SPIN_BASHER_MID": 0.82,
+        "FINISHER": 0.76
+      }
+    },
+    {
+      "full_name": "Rovman Powell",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "FINISHER": 0.86,
+        "SPIN_BASHER_MID": 0.64
+      }
+    },
+    {
+      "full_name": "Finn Allen",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.0,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.88,
+        "WK_BATTER": 0.7
+      }
+    },
+    {
+      "full_name": "Tim Seifert",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.8,
+        "PP_OPENER": 0.74
+      }
+    }
+  ],
+  "SRH": [
+    {
+      "full_name": "Abhishek Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.1,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.96,
+        "SPIN_BASHER_MID": 0.86,
+        "SPIN_AR": 0.45
+      }
+    },
+    {
+      "full_name": "Nitish Kumar Reddy",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "PACE_AR": 0.82,
+        "SPIN_BASHER_MID": 0.8,
+        "FINISHER": 0.7
+      }
+    },
+    {
+      "full_name": "Ishan Kishan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.86,
+        "PP_OPENER": 0.86
+      }
+    },
+    {
+      "full_name": "T. Natarajan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.88,
+        "PP_PACER": 0.62
+      }
+    },
+    {
+      "full_name": "Aniket Verma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.78,
+        "FINISHER": 0.72
+      }
+    },
+    {
+      "full_name": "Harsh Dubey",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.0,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.72,
+        "QUALITY_SPINNER": 0.66
+      }
+    },
+    {
+      "full_name": "Praful Hinge",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.54
+      }
+    },
+    {
+      "full_name": "Sakib Hussain",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.1,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.58,
+        "PP_PACER": 0.52
+      }
+    },
+    {
+      "full_name": "Salil Arora",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.0,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.56
+      }
+    },
+    {
+      "full_name": "Shivang Kumar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.7,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.5
+      }
+    },
+    {
+      "full_name": "Smaran Ravichandran",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.68,
+        "SPIN_BASHER_MID": 0.6
+      }
+    },
+    {
+      "full_name": "Krains Fuletra",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.54
+      }
+    },
+    {
+      "full_name": "Khaleel Ahmed",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.1,
+      "tactical_archetypes": {
+        "PP_PACER": 0.86,
+        "DEATH_PACER": 0.64
+      }
+    },
+    {
+      "full_name": "Pat Cummins",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.0,
+      "tactical_archetypes": {
+        "PP_PACER": 0.84,
+        "DEATH_PACER": 0.84
+      }
+    },
+    {
+      "full_name": "Heinrich Klaasen",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.4,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.98,
+        "FINISHER": 0.94,
+        "WK_BATTER": 0.88
+      }
+    },
+    {
+      "full_name": "Brydon Carse",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "PACE_AR": 0.76,
+        "DEATH_PACER": 0.66
+      }
+    },
+    {
+      "full_name": "Eshan Malinga",
+      "nationality": "Sri Lanka",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.8,
+        "PP_PACER": 0.62
+      }
+    },
+    {
+      "full_name": "Nathan Ellis",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.9,
+        "PP_PACER": 0.66
+      }
+    }
+  ],
+  "RR": [
+    {
+      "full_name": "Riyan Parag",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.86,
+        "FINISHER": 0.76,
+        "SPIN_AR": 0.52
+      }
+    },
+    {
+      "full_name": "Yashasvi Jaiswal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.4,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.98,
+        "ANCHOR_TOP": 0.8
+      }
+    },
+    {
+      "full_name": "Vaibhav Sooryavanshi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.84
+      }
+    },
+    {
+      "full_name": "Dhruv Jurel",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.86,
+        "FINISHER": 0.8
+      }
+    },
+    {
+      "full_name": "Ravindra Jadeja",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.7,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.92,
+        "QUALITY_SPINNER": 0.82,
+        "FINISHER": 0.76
+      }
+    },
+    {
+      "full_name": "Jofra Archer",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "PP_PACER": 0.92,
+        "DEATH_PACER": 0.88
+      }
+    },
+    {
+      "full_name": "Mohammed Shami",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "PP_PACER": 0.92,
+        "DEATH_PACER": 0.72
+      }
+    },
+    {
+      "full_name": "Ravi Bishnoi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.88
+      }
+    },
+    {
+      "full_name": "Sandeep Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.86,
+        "PP_PACER": 0.78
+      }
+    },
+    {
+      "full_name": "Nandre Burger",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.82,
+        "DEATH_PACER": 0.66
+      }
+    },
+    {
+      "full_name": "Dasun Shanaka",
+      "nationality": "Sri Lanka",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.2,
+      "tactical_archetypes": {
+        "PACE_AR": 0.7,
+        "FINISHER": 0.72
+      }
+    },
+    {
+      "full_name": "Donovan Ferreira",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.4,
+      "tactical_archetypes": {
+        "FINISHER": 0.78,
+        "WK_BATTER": 0.68
+      }
+    },
+    {
+      "full_name": "Sushant Mishra",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.1,
+      "tactical_archetypes": {
+        "PP_PACER": 0.58
+      }
+    },
+    {
+      "full_name": "Shubham Dubey",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.9,
+      "tactical_archetypes": {
+        "FINISHER": 0.72,
+        "SPIN_BASHER_MID": 0.62
+      }
+    },
+    {
+      "full_name": "Manimaran Siddharth",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 6.7,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.68
+      }
+    },
+    {
+      "full_name": "Aman Rao Perala",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.6,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.5
+      }
+    },
+    {
+      "full_name": "Brijesh Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.7,
+      "tactical_archetypes": {
+        "PP_PACER": 0.52
+      }
+    },
+    {
+      "full_name": "Lhuan-dre Pretorius",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.8,
+        "WK_BATTER": 0.72
+      }
+    },
+    {
+      "full_name": "Yash Raj Punja",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.54
+      }
+    }
+  ],
+  "DC": [
+    {
+      "full_name": "Rishabh Pant",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": true,
+      "vorp_overall": 9.1,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.94,
+        "SPIN_BASHER_MID": 0.88,
+        "FINISHER": 0.84
+      }
+    },
+    {
+      "full_name": "KL Rahul",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.92,
+        "PP_OPENER": 0.82,
+        "WK_BATTER": 0.84
+      }
+    },
+    {
+      "full_name": "Axar Patel",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.0,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.96,
+        "QUALITY_SPINNER": 0.86,
+        "SPIN_BASHER_MID": 0.72
+      }
+    },
+    {
+      "full_name": "Tristan Stubbs",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.8,
+      "tactical_archetypes": {
+        "FINISHER": 0.94,
+        "SPIN_BASHER_MID": 0.84
+      }
+    },
+    {
+      "full_name": "David Miller",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "FINISHER": 0.9,
+        "SPIN_BASHER_MID": 0.74
+      }
+    },
+    {
+      "full_name": "Prithvi Shaw",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.4,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.78
+      }
+    },
+    {
+      "full_name": "Mukesh Kumar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.82,
+        "PP_PACER": 0.72
+      }
+    },
+    {
+      "full_name": "Ashutosh Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.1,
+      "tactical_archetypes": {
+        "FINISHER": 0.88
+      }
+    },
+    {
+      "full_name": "Sameer Rizvi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.1,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.74,
+        "FINISHER": 0.66
+      }
+    },
+    {
+      "full_name": "Kyle Jamieson",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "PP_PACER": 0.8,
+        "PACE_AR": 0.52
+      }
+    },
+    {
+      "full_name": "Lungi Ngidi",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.78,
+        "DEATH_PACER": 0.72
+      }
+    },
+    {
+      "full_name": "Auqib Dar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.3,
+      "tactical_archetypes": {
+        "PP_PACER": 0.6
+      }
+    },
+    {
+      "full_name": "Madhav Tiwari",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.0,
+      "tactical_archetypes": {
+        "PACE_AR": 0.54
+      }
+    },
+    {
+      "full_name": "Tripurana Vijay",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.0,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.54
+      }
+    },
+    {
+      "full_name": "Vipraj Nigam",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.78,
+        "SPIN_AR": 0.72
+      }
+    },
+    {
+      "full_name": "Zeeshan Ansari",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 7.4,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.76
+      }
+    }
+  ],
+  "PBKS": [
+    {
+      "full_name": "Shreyas Iyer",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.0,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.9,
+        "SPIN_BASHER_MID": 0.88
+      }
+    },
+    {
+      "full_name": "Hardik Pandya",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 9.3,
+      "tactical_archetypes": {
+        "PACE_AR": 0.96,
+        "FINISHER": 0.9,
+        "DEATH_PACER": 0.72
+      }
+    },
+    {
+      "full_name": "Yuzvendra Chahal",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.9,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.94
+      }
+    },
+    {
+      "full_name": "Marcus Stoinis",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "PACE_AR": 0.82,
+        "FINISHER": 0.82,
+        "SPIN_BASHER_MID": 0.72
+      }
+    },
+    {
+      "full_name": "Marco Jansen",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "PP_PACER": 0.88,
+        "PACE_AR": 0.82,
+        "DEATH_PACER": 0.72
+      }
+    },
+    {
+      "full_name": "Shashank Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "FINISHER": 0.88,
+        "SPIN_BASHER_MID": 0.76
+      }
+    },
+    {
+      "full_name": "Ben Dwarshuis",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "PP_PACER": 0.78,
+        "DEATH_PACER": 0.74
+      }
+    },
+    {
+      "full_name": "Prabhsimran Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.86,
+        "WK_BATTER": 0.8
+      }
+    },
+    {
+      "full_name": "Priyansh Arya",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.0,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.86
+      }
+    },
+    {
+      "full_name": "Cooper Connolly",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.74,
+        "SPIN_BASHER_MID": 0.7
+      }
+    },
+    {
+      "full_name": "Azmatullah Omarzai",
+      "nationality": "Afghanistan",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "PACE_AR": 0.8,
+        "PP_PACER": 0.7
+      }
+    },
+    {
+      "full_name": "Vyshak Vijaykumar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.78,
+        "PP_PACER": 0.64
+      }
+    },
+    {
+      "full_name": "Yash Thakur",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.3,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.76,
+        "PP_PACER": 0.6
+      }
+    },
+    {
+      "full_name": "Harpreet Brar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.78,
+        "QUALITY_SPINNER": 0.76
+      }
+    },
+    {
+      "full_name": "Vishnu Vinod",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.68,
+        "FINISHER": 0.62
+      }
+    },
+    {
+      "full_name": "Xavier Bartlett",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "PP_PACER": 0.82,
+        "DEATH_PACER": 0.62
+      }
+    },
+    {
+      "full_name": "Harnoor Pannu",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.1,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.58
+      }
+    },
+    {
+      "full_name": "Musheer Khan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.66,
+        "ANCHOR_TOP": 0.64
+      }
+    },
+    {
+      "full_name": "Suryansh Shedge",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.9,
+      "tactical_archetypes": {
+        "PACE_AR": 0.68,
+        "FINISHER": 0.68
+      }
+    }
+  ],
+  "GT": [
+    {
+      "full_name": "Shubman Gill",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.2,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.92,
+        "ANCHOR_TOP": 0.96
+      }
+    },
+    {
+      "full_name": "Sai Sudharsan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.0,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.94,
+        "PP_OPENER": 0.88
+      }
+    },
+    {
+      "full_name": "Jos Buttler",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.2,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.94,
+        "WK_BATTER": 0.92,
+        "SPIN_BASHER_MID": 0.82
+      }
+    },
+    {
+      "full_name": "Rashid Khan",
+      "nationality": "Afghanistan",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 9.5,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.98,
+        "SPIN_AR": 0.88
+      }
+    },
+    {
+      "full_name": "Kagiso Rabada",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.88,
+        "DEATH_PACER": 0.86
+      }
+    },
+    {
+      "full_name": "Mohammed Siraj",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.6,
+      "tactical_archetypes": {
+        "PP_PACER": 0.9,
+        "DEATH_PACER": 0.76
+      }
+    },
+    {
+      "full_name": "Rahul Tewatia",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.0,
+      "tactical_archetypes": {
+        "FINISHER": 0.88,
+        "SPIN_AR": 0.55
+      }
+    },
+    {
+      "full_name": "R. Sai Kishore",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.2,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.86,
+        "SPIN_AR": 0.52
+      }
+    },
+    {
+      "full_name": "Washington Sundar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.1,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.84,
+        "QUALITY_SPINNER": 0.78
+      }
+    },
+    {
+      "full_name": "Prasidh Krishna",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.5,
+      "tactical_archetypes": {
+        "PP_PACER": 0.86,
+        "DEATH_PACER": 0.84
+      }
+    },
+    {
+      "full_name": "Harshal Patel",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.88,
+        "PACE_AR": 0.45
+      }
+    },
+    {
+      "full_name": "Tom Banton",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.5,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.74,
+        "PP_OPENER": 0.76
+      }
+    },
+    {
+      "full_name": "Glenn Phillips",
+      "nationality": "New Zealand",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "FINISHER": 0.86,
+        "SPIN_BASHER_MID": 0.82,
+        "SPIN_AR": 0.55
+      }
+    },
+    {
+      "full_name": "Anuj Rawat",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.68
+      }
+    },
+    {
+      "full_name": "Kumar Kushagra",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.6,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.64,
+        "FINISHER": 0.58
+      }
+    },
+    {
+      "full_name": "Jayant Yadav",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.4,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.62,
+        "QUALITY_SPINNER": 0.6
+      }
+    },
+    {
+      "full_name": "Manav Suthar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.68
+      }
+    },
+    {
+      "full_name": "Gurnoor Singh Brar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.3,
+      "tactical_archetypes": {
+        "PP_PACER": 0.6
+      }
+    },
+    {
+      "full_name": "Ashok Sharma",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.2,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.58,
+        "PP_PACER": 0.56
+      }
+    },
+    {
+      "full_name": "Mohammed Arshad Khan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.1,
+      "tactical_archetypes": {
+        "PP_PACER": 0.72,
+        "PACE_AR": 0.64
+      }
+    },
+    {
+      "full_name": "Nishant Sindhu",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.7,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.66
+      }
+    },
+    {
+      "full_name": "Jason Holder",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.8,
+      "tactical_archetypes": {
+        "PACE_AR": 0.78,
+        "DEATH_PACER": 0.68
+      }
+    }
+  ],
+  "LSG": [
+    {
+      "full_name": "Nicholas Pooran",
+      "nationality": "West Indies",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": true,
+      "vorp_overall": 9.5,
+      "tactical_archetypes": {
+        "SPIN_BASHER_MID": 0.98,
+        "FINISHER": 0.96,
+        "WK_BATTER": 0.9
+      }
+    },
+    {
+      "full_name": "Mitchell Marsh",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.7,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.9,
+        "SPIN_BASHER_MID": 0.82,
+        "PACE_AR": 0.58
+      }
+    },
+    {
+      "full_name": "Aiden Markram",
+      "nationality": "South Africa",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "PP_OPENER": 0.82,
+        "ANCHOR_TOP": 0.86,
+        "SPIN_AR": 0.58
+      }
+    },
+    {
+      "full_name": "Josh Inglis",
+      "nationality": "Australia",
+      "is_overseas": true,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.4,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.86,
+        "SPIN_BASHER_MID": 0.8,
+        "PP_OPENER": 0.74
+      }
+    },
+    {
+      "full_name": "Ayush Badoni",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "FINISHER": 0.8,
+        "SPIN_BASHER_MID": 0.76
+      }
+    },
+    {
+      "full_name": "Kuldeep Yadav",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 9.2,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.96
+      }
+    },
+    {
+      "full_name": "Sam Curran",
+      "nationality": "England",
+      "is_overseas": true,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "PACE_AR": 0.86,
+        "DEATH_PACER": 0.76,
+        "FINISHER": 0.7
+      }
+    },
+    {
+      "full_name": "Mayank Yadav",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 8.3,
+      "tactical_archetypes": {
+        "PP_PACER": 0.84,
+        "DEATH_PACER": 0.82
+      }
+    },
+    {
+      "full_name": "Mohsin Khan",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "PP_PACER": 0.82,
+        "DEATH_PACER": 0.76
+      }
+    },
+    {
+      "full_name": "Shahbaz Ahmed",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.6,
+      "tactical_archetypes": {
+        "SPIN_AR": 0.78,
+        "QUALITY_SPINNER": 0.7
+      }
+    },
+    {
+      "full_name": "Abdul Samad",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.7,
+      "tactical_archetypes": {
+        "FINISHER": 0.84
+      }
+    },
+    {
+      "full_name": "Digvesh Rathi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 7.9,
+      "tactical_archetypes": {
+        "QUALITY_SPINNER": 0.82
+      }
+    },
+    {
+      "full_name": "Arshin Kulkarni",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.5,
+      "tactical_archetypes": {
+        "PACE_AR": 0.62,
+        "PP_OPENER": 0.6
+      }
+    },
+    {
+      "full_name": "Arjun Tendulkar",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.2,
+      "tactical_archetypes": {
+        "PP_PACER": 0.6,
+        "PACE_AR": 0.5
+      }
+    },
+    {
+      "full_name": "Mukul Choudhary",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "WICKETKEEPER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.8,
+      "tactical_archetypes": {
+        "WK_BATTER": 0.54
+      }
+    },
+    {
+      "full_name": "Prince Yadav",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "DEATH_PACER": 0.68,
+        "PP_PACER": 0.64
+      }
+    },
+    {
+      "full_name": "Akash Singh",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BOWLER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 6.8,
+      "tactical_archetypes": {
+        "PP_PACER": 0.7
+      }
+    },
+    {
+      "full_name": "Akshat Raghuwanshi",
+      "nationality": "India",
+      "is_overseas": false,
+      "primary_role": "BATTER",
+      "acquisition_type": "RETAINED",
+      "is_captain": false,
+      "vorp_overall": 5.9,
+      "tactical_archetypes": {
+        "ANCHOR_TOP": 0.54
+      }
+    }
+  ]
+}

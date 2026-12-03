@@ -1,0 +1,983 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>IPL 2027 Auction War-Room Engine — Multiplayer</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { background: #020617; color: #f1f5f9; }
+    .tabular-nums { font-variant-numeric: tabular-nums; }
+  </style>
+</head>
+<body class="min-h-screen antialiased">
+  <!-- Name-Only Multiplayer Join Modal -->
+  <div id="name-modal" class="fixed inset-0 z-50 hidden items-center justify-center bg-slate-950/85 backdrop-blur-sm p-4">
+    <div class="w-full max-w-md rounded-2xl border border-slate-700 bg-slate-900 p-6 shadow-2xl">
+      <div class="flex items-center gap-3">
+        <div class="flex h-10 w-10 items-center justify-center rounded-xl bg-emerald-500/20 font-bold text-emerald-300 ring-1 ring-emerald-500/40">IPL</div>
+        <div>
+          <h2 class="text-lg font-bold text-white">Join Shared IPL 2027 War Room</h2>
+          <p class="text-xs text-slate-400">Single shared pool — every teammate's edits sync live with attribution.</p>
+        </div>
+      </div>
+      <form id="name-form" class="mt-5 space-y-4">
+        <div>
+          <label for="name-input" class="block text-xs font-semibold uppercase tracking-wider text-slate-300">Your Name</label>
+          <input id="name-input" type="text" required maxlength="40" autocomplete="name"
+                 placeholder="e.g. Prasath, Rahul, Analyst 2"
+                 class="mt-1.5 w-full rounded-lg border border-slate-700 bg-slate-950 px-3.5 py-2.5 text-sm text-white placeholder-slate-500 focus:border-emerald-500 focus:outline-none" />
+        </div>
+        <button type="submit" class="w-full rounded-lg bg-emerald-600 px-4 py-2.5 text-sm font-semibold text-white transition hover:bg-emerald-500">
+          Enter Shared Auction Room →
+        </button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Live Teammate Action Toast -->
+  <div id="toast-box" class="pointer-events-none fixed bottom-4 right-4 z-40 flex flex-col gap-2"></div>
+
+  <!-- Header -->
+  <header class="sticky top-0 z-20 border-b border-slate-800 bg-slate-950/95 backdrop-blur">
+    <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-3 px-4 py-3">
+      <div class="flex items-center gap-3">
+        <div class="flex h-9 w-9 items-center justify-center rounded-lg bg-emerald-500/15 text-emerald-400 ring-1 ring-emerald-500/40 font-bold text-sm">
+          IPL
+        </div>
+        <div>
+          <h1 class="text-base font-bold tracking-tight text-white">IPL 2027 Auction War-Room Engine</h1>
+          <div class="flex flex-wrap items-center gap-2 text-xs text-slate-400">
+            <span>Dec 16, 2026 · ITC Grand Goa</span>
+            <span>•</span>
+            <span id="hdr-seq" class="font-mono">SEQ #0</span>
+            <span>•</span>
+            <span id="hdr-ws" class="font-medium text-amber-400">Connecting...</span>
+            <span>•</span>
+            <a href="/docs" target="_blank" class="text-sky-400 hover:underline">API Docs</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2.5">
+        <!-- Current User Pill (click to rename) -->
+        <button id="btn-edit-name" title="Click to change your display name"
+                class="flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900 px-3 py-1.5 text-xs hover:border-emerald-500/60">
+          <span id="my-avatar" class="inline-flex h-5 w-5 items-center justify-center rounded-full text-[10px] font-bold text-slate-950">?</span>
+          <span class="text-slate-400">You:</span>
+          <span id="my-name-label" class="font-semibold text-white">Guest</span>
+        </button>
+
+        <!-- Franchise Switcher -->
+        <div class="flex items-center gap-2 rounded-lg border border-slate-800 bg-slate-900 px-3 py-1.5">
+          <span class="text-[11px] font-semibold uppercase text-slate-400">War Room:</span>
+          <select id="franchise-select" class="bg-transparent font-mono text-sm font-bold text-emerald-300 focus:outline-none"></select>
+        </div>
+
+        <!-- Replay Controls -->
+        <div class="flex flex-wrap items-center gap-1.5 rounded-lg border border-slate-800 bg-slate-900/90 px-3 py-1.5">
+          <span class="text-[11px] font-semibold uppercase tracking-wider text-slate-400 mr-1">Dry-Run Sim</span>
+          <button id="btn-replay-toggle" class="rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-500">Run</button>
+          <button id="btn-replay-step" class="rounded border border-slate-700 bg-slate-800 px-2 py-1 text-xs text-slate-200 hover:bg-slate-700">Step</button>
+          <div class="flex items-center rounded border border-slate-800 bg-slate-950 p-0.5" id="speed-btns">
+            <button data-speed="1" class="spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400">1x</button>
+            <button data-speed="2" class="spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] bg-sky-600 font-bold text-white">2x</button>
+            <button data-speed="5" class="spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400">5x</button>
+            <button data-speed="10" class="spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400">10x</button>
+            <button data-speed="20" class="spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400">20x</button>
+          </div>
+          <button id="btn-replay-reset" class="rounded border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-300 hover:border-rose-500/60 hover:text-rose-300">Reset</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Multiplayer Presence Bar -->
+    <div class="border-t border-slate-800/80 bg-slate-900/60">
+      <div class="mx-auto flex max-w-[1600px] flex-wrap items-center justify-between gap-2 px-4 py-1.5 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <span class="font-semibold uppercase tracking-wider text-[10px] text-emerald-400">● Shared Pool Live</span>
+          <span id="online-count" class="font-mono text-[11px] text-slate-400">0 online</span>
+          <div id="presence-pills" class="flex flex-wrap items-center gap-1.5"></div>
+        </div>
+        <div id="contrib-bar" class="flex flex-wrap items-center gap-2 text-[11px] text-slate-400"></div>
+      </div>
+    </div>
+  </header>
+
+  <main class="mx-auto max-w-[1600px] space-y-4 px-4 py-4">
+    <!-- Error banner -->
+    <div id="err-banner" class="hidden flex items-center justify-between rounded-lg border border-rose-500/40 bg-rose-950/50 px-4 py-2 text-xs text-rose-200">
+      <span id="err-text"></span>
+      <button onclick="document.getElementById('err-banner').classList.add('hidden')" class="font-semibold underline">Dismiss</button>
+    </div>
+
+    <!-- KPI Strip -->
+    <div id="kpi-strip" class="grid grid-cols-2 gap-3 sm:grid-cols-5"></div>
+
+    <!-- Main 12-Col Grid -->
+    <div class="grid grid-cols-1 gap-4 xl:grid-cols-12">
+      <!-- Left 8 Cols -->
+      <div class="space-y-4 xl:col-span-8">
+        <div id="podium-hud"></div>
+
+        <!-- Tabs -->
+        <div class="flex flex-wrap items-center gap-2 border-b border-slate-800 pb-2">
+          <button id="tab-matrix" class="rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white">10-Franchise Gap Matrix</button>
+          <button id="tab-squad" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200">Existing &amp; Live Squad</button>
+          <button id="tab-scarcity" class="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200">Scarcity Radar &amp; 282-Player Pool</button>
+        </div>
+
+        <div id="panel-matrix"></div>
+        <div id="panel-squad" class="hidden space-y-4"></div>
+        <div id="panel-scarcity" class="hidden space-y-4"></div>
+      </div>
+
+      <!-- Right 4 Cols: Operator Console & Attributed Activity Log -->
+      <div class="space-y-4 xl:col-span-4">
+        <div id="operator-console"></div>
+        <div id="feed-tape"></div>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const FRANCHISE_ORDER = ["CSK","MI","RCB","KKR","SRH","RR","DC","PBKS","GT","LSG"];
+    const ARCHETYPES = ["PP_OPENER","ANCHOR_TOP","SPIN_BASHER_MID","FINISHER","WK_BATTER","PACE_AR","SPIN_AR","PP_PACER","DEATH_PACER","QUALITY_SPINNER"];
+    const ARCH_SHORT = { PP_OPENER:"OPN", ANCHOR_TOP:"ANC", SPIN_BASHER_MID:"SPB", FINISHER:"FIN", WK_BATTER:"WK", PACE_AR:"PAR", SPIN_AR:"SAR", PP_PACER:"PPP", DEATH_PACER:"DTH", QUALITY_SPINNER:"SPN" };
+    const ARCH_LABEL = { PP_OPENER:"PP Opener", ANCHOR_TOP:"Anchor Top", SPIN_BASHER_MID:"Spin Basher", FINISHER:"Finisher", WK_BATTER:"WK-Batter", PACE_AR:"Pace AR", SPIN_AR:"Spin AR", PP_PACER:"PP Pacer", DEATH_PACER:"Death Pacer", QUALITY_SPINNER:"Spinner" };
+    const USER_PALETTE = ["#34d399","#38bdf8","#fbbf24","#f472b6","#a78bfa","#fb7185","#2dd4bf","#facc15","#60a5fa","#c084fc"];
+
+    let state = null;
+    let players = [];
+    let selectedFranchise = "RCB";
+    let activeTab = "matrix";
+    let replayRunning = false;
+    let replaySpeed = 2;
+    let searchQuery = "";
+    let statusFilter = "UPCOMING";
+    let archFilter = "ALL";
+    let userLogFilter = "ALL";
+    let ws = null;
+    let lastSeq = 0;
+    let myUserName = localStorage.getItem("ipl2027_user_name") || "";
+
+    function userColor(name) {
+      const s = name || "Guest";
+      let h = 0;
+      for (let i = 0; i < s.length; i++) h = ((h << 5) - h) + s.charCodeAt(i);
+      return USER_PALETTE[Math.abs(h) % USER_PALETTE.length];
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? "").replace(/[&<>"']/g, m => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[m]));
+    }
+
+    function fmtINR(lakhs) {
+      if (lakhs === null || lakhs === undefined) return "—";
+      if (lakhs === 0) return "₹0";
+      const sign = lakhs < 0 ? "-" : "";
+      const abs = Math.abs(lakhs);
+      return abs >= 100 ? `${sign}₹${(abs / 100).toFixed(2)} Cr` : `${sign}₹${abs} L`;
+    }
+
+    function showError(msg) {
+      document.getElementById("err-text").textContent = msg;
+      document.getElementById("err-banner").classList.remove("hidden");
+    }
+
+    function pushToast(actor, text) {
+      const box = document.getElementById("toast-box");
+      const el = document.createElement("div");
+      const col = userColor(actor);
+      el.className = "pointer-events-auto flex items-center gap-2 rounded-lg border border-slate-700 bg-slate-900/95 px-3.5 py-2 text-xs text-slate-100 shadow-xl";
+      el.innerHTML = `<span class="h-2.5 w-2.5 rounded-full shrink-0" style="background:${col}"></span><span><strong style="color:${col}">${escapeHtml(actor)}</strong> ${escapeHtml(text)}</span>`;
+      box.appendChild(el);
+      setTimeout(() => { el.remove(); }, 3500);
+    }
+
+    function updateMyNameUI() {
+      const display = myUserName || "Guest";
+      document.getElementById("my-name-label").textContent = display;
+      const av = document.getElementById("my-avatar");
+      av.textContent = display.slice(0, 1).toUpperCase();
+      av.style.background = userColor(display);
+    }
+
+    function openNameModal(prefill = true) {
+      const modal = document.getElementById("name-modal");
+      const input = document.getElementById("name-input");
+      input.value = prefill ? myUserName : "";
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+      setTimeout(() => input.focus(), 50);
+    }
+
+    function closeNameModal() {
+      const modal = document.getElementById("name-modal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+    }
+
+    async function apiPost(path, body) {
+      document.getElementById("err-banner").classList.add("hidden");
+      const res = await fetch(path, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+          "X-User-Name": myUserName || "Guest",
+        },
+        body: body ? JSON.stringify({ ...body, actor_name: myUserName || "Guest" }) : undefined,
+      });
+      if (!res.ok) {
+        const d = await res.json().catch(() => ({ detail: res.statusText }));
+        showError(d.detail || "Command failed");
+        throw new Error(d.detail || "Command failed");
+      }
+      return res.json();
+    }
+
+    async function fetchPlayers() {
+      const res = await fetch("/api/players?limit=300");
+      if (res.ok) {
+        players = await res.json();
+        if (state) {
+          if (!state.active_lot) renderPodium();
+          renderOperator();
+          if (activeTab === "scarcity") renderScarcity();
+        }
+      }
+    }
+
+    async function fetchState() {
+      const res = await fetch(`/api/state?franchise=${selectedFranchise}`);
+      if (res.ok) {
+        state = await res.json();
+        lastSeq = state.seq_id;
+        renderAll();
+      }
+    }
+
+    async function fetchReplayStatus() {
+      const res = await fetch("/api/replay/status");
+      if (res.ok) {
+        const st = await res.json();
+        replayRunning = st.running;
+        replaySpeed = st.speed || 2;
+        updateReplayUI();
+      }
+    }
+
+    function connectWS() {
+      const proto = location.protocol === "https:" ? "wss" : "ws";
+      const uname = encodeURIComponent(myUserName || "Guest");
+      ws = new WebSocket(`${proto}://${location.host}/ws/auction?franchise=${selectedFranchise}&since_seq=${lastSeq}&user_name=${uname}`);
+      ws.onopen = () => {
+        const el = document.getElementById("hdr-ws");
+        el.textContent = "● Live Stream";
+        el.className = "font-medium text-emerald-400";
+      };
+      ws.onmessage = (evt) => {
+        const msg = JSON.parse(evt.data);
+        if (msg.type === "presence_update") {
+          if (state) {
+            state.online_users = msg.online_users || [];
+            state.user_contributions = msg.user_contributions || {};
+            renderPresence();
+          }
+          return;
+        }
+        if (msg.state) {
+          state = msg.state;
+          lastSeq = state.seq_id;
+          renderAll();
+          const ev = msg.event;
+          if (ev && ev.actor_name && ev.actor_name !== (myUserName || "Guest") && !ev.actor_name.startsWith("Sim")) {
+            const pMap = Object.fromEntries(players.map(p => [p.id, p.full_name]));
+            const pname = ev.player_id && pMap[ev.player_id] ? ` (${pMap[ev.player_id]})` : "";
+            const amt = typeof ev.payload?.bid_amount_lakhs === "number" ? ` ${fmtINR(ev.payload.bid_amount_lakhs)}`
+                      : typeof ev.payload?.sold_price_lakhs === "number" ? ` ${fmtINR(ev.payload.sold_price_lakhs)}` : "";
+            pushToast(ev.actor_name, `${ev.event_type}${ev.franchise_code ? " [" + ev.franchise_code + "]" : ""}${amt}${pname}`);
+          }
+          const et = ev?.event_type;
+          if (msg.type === "initial_sync" || msg.type === "state_resync" || et === "PLAYER_SOLD" || et === "PLAYER_UNSOLD" || et === "LOT_OPENED") {
+            fetchPlayers();
+          }
+        }
+      };
+      ws.onclose = () => {
+        const el = document.getElementById("hdr-ws");
+        el.textContent = "○ Reconnecting...";
+        el.className = "font-medium text-rose-400";
+        setTimeout(connectWS, 1500);
+      };
+    }
+
+    function switchFranchise(code) {
+      selectedFranchise = code.toUpperCase();
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ action: "switch_franchise", franchise_code: selectedFranchise }));
+      } else {
+        fetchState();
+      }
+    }
+
+    function recBadge(action) {
+      const map = {
+        STRONG_BUY: "bg-emerald-500/20 text-emerald-300 border-emerald-500/50",
+        BID: "bg-sky-500/20 text-sky-300 border-sky-500/50",
+        CAUTION: "bg-amber-500/20 text-amber-300 border-amber-500/50",
+        WALK_AWAY: "bg-rose-500/20 text-rose-300 border-rose-500/50",
+        INELIGIBLE: "bg-slate-700/60 text-slate-300 border-slate-600",
+      };
+      return map[action] || map.BID;
+    }
+
+    function threatBadge(level) {
+      const map = {
+        HIGH: "bg-rose-500/20 text-rose-300 border-rose-500/40",
+        MEDIUM: "bg-amber-500/20 text-amber-300 border-amber-500/40",
+        LOW: "bg-slate-700/50 text-slate-300 border-slate-600/60",
+        OUT: "bg-slate-900 text-slate-500 border-slate-800",
+      };
+      return map[level] || map.OUT;
+    }
+
+    function gapColor(u) {
+      if (u >= 0.65) return "bg-rose-500/35 text-rose-200 border-rose-500/40";
+      if (u >= 0.42) return "bg-amber-500/30 text-amber-200 border-amber-500/40";
+      if (u >= 0.22) return "bg-sky-500/20 text-sky-200 border-sky-500/30";
+      return "bg-emerald-500/20 text-emerald-300 border-emerald-500/30";
+    }
+
+    function renderPresence() {
+      if (!state) return;
+      const users = state.online_users || [];
+      document.getElementById("online-count").textContent = `${users.length} online`;
+      document.getElementById("presence-pills").innerHTML = users.map(u => {
+        const col = userColor(u.user_name);
+        return `
+          <span class="inline-flex items-center gap-1.5 rounded-full border border-slate-700/80 bg-slate-950/90 px-2.5 py-0.5 text-[11px]">
+            <span class="h-2 w-2 rounded-full" style="background:${col}"></span>
+            <span class="font-semibold text-slate-100">${escapeHtml(u.user_name)}</span>
+            <span class="font-mono text-[10px] text-slate-400">${u.war_room_franchise}</span>
+          </span>`;
+      }).join("");
+
+      const contribs = Object.entries(state.user_contributions || {});
+      document.getElementById("contrib-bar").innerHTML = contribs.length
+        ? `<span class="text-slate-500">Edits:</span>` + contribs.slice(0, 6).map(([name, cnt]) =>
+            `<span class="rounded bg-slate-800/80 px-1.5 py-0.5 font-mono text-[10px]" style="color:${userColor(name)}">${escapeHtml(name)}: ${cnt}</span>`
+          ).join("")
+        : `<span class="text-slate-500">All edits are tracked by user name</span>`;
+    }
+
+    function renderAll() {
+      if (!state) return;
+      document.getElementById("hdr-seq").textContent = `SEQ #${state.seq_id}`;
+      renderPresence();
+
+      const sel = document.getElementById("franchise-select");
+      sel.innerHTML = state.franchises.map(f =>
+        `<option value="${f.code}" class="bg-slate-900 text-slate-100" ${f.code === selectedFranchise ? "selected" : ""}>${f.code} (${fmtINR(f.remaining_purse_lakhs)})</option>`
+      ).join("");
+
+      const sum = state.auction_summary;
+      const sc = state.scarcity;
+      document.getElementById("kpi-strip").innerHTML = `
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
+          <div class="text-[11px] uppercase text-slate-400">Remaining Purse</div>
+          <div class="font-mono text-lg font-bold text-white">${fmtINR(sum.total_remaining_purse_lakhs)}</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
+          <div class="text-[11px] uppercase text-slate-400">Auction Spend</div>
+          <div class="font-mono text-lg font-bold text-emerald-300">${fmtINR(sum.total_auction_spend_lakhs)}</div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
+          <div class="text-[11px] uppercase text-slate-400">Sold / Unsold</div>
+          <div class="font-mono text-lg font-bold text-slate-100">${sum.sold_count} <span class="text-sm font-normal text-slate-400">/ ${sum.unsold_count}</span></div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
+          <div class="text-[11px] uppercase text-slate-400">Open Slots (OS)</div>
+          <div class="font-mono text-lg font-bold text-amber-300">${sc.total_open_slots} <span class="text-sm font-normal text-slate-400">(${sc.total_open_overseas_slots} OS)</span></div>
+        </div>
+        <div class="rounded-lg border border-slate-800 bg-slate-900/60 px-3.5 py-2.5">
+          <div class="text-[11px] uppercase text-slate-400">Top Sale</div>
+          <div class="truncate font-mono text-sm font-bold text-sky-300">${sum.highest_sale ? `${escapeHtml(sum.highest_sale.player_name)} (${fmtINR(sum.highest_sale.price_lakhs)})` : "None yet"}</div>
+        </div>
+      `;
+
+      renderPodium();
+      renderMatrix();
+      if (activeTab === "squad") renderSquad();
+      if (activeTab === "scarcity") renderScarcity();
+      renderOperator();
+    }
+
+    function renderSquad() {
+      const el = document.getElementById("panel-squad");
+      const f = state.franchises.find(x => x.code === selectedFranchise);
+      if (!f) return;
+      const retained = f.retained_players || [];
+      const bought = players.filter(p => p.sold_to_franchise === f.code);
+      el.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4 space-y-4">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-100">${escapeHtml(f.name)} (${f.code}) — Existing &amp; Live Squad</h3>
+              <p class="text-xs text-slate-400">${f.home_venue} · Squad ${f.squad_count}/25 (${f.overseas_count}/8 OS) · Remaining Purse ${fmtINR(f.remaining_purse_lakhs)}</p>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-mono">
+              <span class="rounded bg-slate-800 px-2 py-1 text-slate-200">Retained: ${retained.length}</span>
+              <span class="rounded bg-emerald-500/20 px-2 py-1 text-emerald-300">Auction Buys: ${bought.length}</span>
+            </div>
+          </div>
+
+          ${bought.length > 0 ? `
+            <div>
+              <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-emerald-400">IPL 2027 Auction Signings (${bought.length})</h4>
+              <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                ${bought.map(p => `
+                  <div class="flex items-center justify-between rounded-lg border border-emerald-500/30 bg-emerald-950/20 px-3 py-2 text-xs">
+                    <div class="min-w-0">
+                      <div class="truncate font-semibold text-white">${escapeHtml(p.full_name)}</div>
+                      <div class="text-[11px] text-slate-400">${p.primary_role} · ${p.is_overseas ? p.nationality : "India"}</div>
+                    </div>
+                    <span class="ml-2 shrink-0 font-mono font-bold text-emerald-300">${fmtINR(p.sold_price_lakhs)}</span>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          ` : ""}
+
+          <div>
+            <h4 class="mb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Pre-Auction Retained &amp; Traded Core (${retained.length})</h4>
+            <div class="grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+              ${retained.map(p => `
+                <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2 text-xs">
+                  <div class="min-w-0">
+                    <div class="flex items-center gap-1.5">
+                      <span class="truncate font-semibold text-slate-100">${escapeHtml(p.full_name)}${p.is_captain ? " (C)" : ""}</span>
+                      ${p.acquisition_type === "TRADED_IN" ? `<span class="rounded bg-sky-500/20 px-1 py-0.5 text-[9px] font-semibold text-sky-300">TRADE</span>` : ""}
+                    </div>
+                    <div class="text-[11px] text-slate-400">${p.primary_role} · <span class="${p.is_overseas ? "text-amber-300" : "text-slate-400"}">${escapeHtml(p.nationality)}</span></div>
+                  </div>
+                  <span class="ml-2 shrink-0 font-mono text-[11px] text-emerald-300">VORP ${p.vorp_overall.toFixed(1)}</span>
+                </div>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderPodium() {
+      const el = document.getElementById("podium-hud");
+      const lot = state.active_lot;
+      const val = state.active_valuation;
+      if (!lot || !val) {
+        const upNext = players.filter(p => p.auction_status === "UPCOMING" || p.auction_status === "RECALLED").slice(0, 6);
+        el.innerHTML = `
+          <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-5">
+            <div class="flex flex-wrap items-center justify-between gap-3">
+              <div>
+                <h2 class="text-lg font-semibold text-slate-100">Auction Podium Standby — Up Next (Shared Pool)</h2>
+                <p class="mt-0.5 text-xs text-slate-400">Press <kbd class="rounded bg-slate-800 px-1.5 py-0.5 font-mono text-xs text-slate-200">N</kbd>, pick any player below, or click <strong>Run</strong> in Dry-Run Sim. All edits sync across every user live.</p>
+              </div>
+              <button onclick="openNextLot()" class="rounded-lg bg-emerald-600 px-4 py-2 text-xs font-semibold text-white hover:bg-emerald-500">Open Next Lot →</button>
+            </div>
+            ${upNext.length > 0 ? `
+              <div class="mt-4 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
+                ${upNext.map(p => `
+                  <div class="flex items-center justify-between rounded-lg border border-slate-800 bg-slate-950/70 px-3 py-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-1.5">
+                        <span class="font-mono text-[11px] text-slate-500">#${p.lot_number}</span>
+                        <span class="truncate text-sm font-semibold text-white">${escapeHtml(p.full_name)}</span>
+                      </div>
+                      <div class="text-[11px] text-slate-400">
+                        ${p.set_code} · ${p.primary_role} · ${p.is_overseas ? p.nationality.slice(0,3).toUpperCase() : "IND"} · Base ${fmtINR(p.base_price_lakhs)}
+                      </div>
+                    </div>
+                    <button onclick="openSpecificLot('${p.id}')" class="ml-2 shrink-0 rounded bg-slate-800 px-2.5 py-1 text-[11px] font-semibold text-emerald-300 hover:bg-emerald-600 hover:text-white">Open</button>
+                  </div>
+                `).join("")}
+              </div>
+            ` : ""}
+          </div>`;
+        return;
+      }
+
+      const gaugeMax = Math.max(
+        val.max_legal_bid_lakhs > 0 ? Math.min(val.max_legal_bid_lakhs, Math.max(val.max_bid_ceiling_lakhs, val.fair_value_lakhs, val.next_bid_lakhs) * 1.25) : 500,
+        val.next_bid_lakhs * 1.15,
+        100
+      );
+      const pct = v => Math.min(100, Math.max(0, (v / gaugeMax) * 100));
+      const barColor = val.next_bid_lakhs > val.max_bid_ceiling_lakhs ? "bg-rose-500" : (val.next_bid_lakhs > val.max_bid_ceiling_lakhs * 0.9 ? "bg-amber-400" : "bg-emerald-400");
+      const lastBid = lot.recent_bids?.length ? lot.recent_bids[lot.recent_bids.length - 1] : null;
+
+      el.innerHTML = `
+        <div class="space-y-4">
+          <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-5 shadow-lg">
+            <div class="flex flex-wrap items-start justify-between gap-4">
+              <div>
+                <div class="flex items-center gap-2 text-xs font-medium uppercase tracking-wider text-slate-400">
+                  <span class="rounded bg-slate-800 px-2 py-0.5 font-mono text-slate-200">LOT #${lot.lot_number}</span>
+                  <span>${lot.primary_role}</span><span>•</span>
+                  <span class="${lot.is_overseas ? "text-amber-300" : "text-emerald-300"}">${lot.is_overseas ? "OVERSEAS" : "INDIAN"}</span>
+                  <span>•</span><span>Base ${fmtINR(lot.base_price_lakhs)}</span>
+                </div>
+                <h2 class="mt-1.5 text-2xl font-bold tracking-tight text-white">${escapeHtml(lot.player_name)}</h2>
+              </div>
+              <div class="flex items-center gap-2">
+                <span class="rounded-md bg-slate-800 px-2.5 py-1 text-xs font-semibold text-slate-200">${val.bid_heat}</span>
+                <span class="rounded-lg border px-3 py-1.5 text-sm font-bold tracking-wide ${recBadge(val.recommendation)}">${val.recommendation.replace("_"," ")}</span>
+              </div>
+            </div>
+
+            <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-5">
+              <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+                <div class="text-[11px] uppercase text-slate-400">Current Bid</div>
+                <div class="mt-1 font-mono text-xl font-bold tabular-nums text-white">${lot.bid_count > 0 ? fmtINR(lot.current_bid_lakhs) : "Opening"}</div>
+                <div class="mt-0.5 text-xs text-slate-400">
+                  ${lot.leading_franchise ? `Lead: ${lot.leading_franchise}${lastBid?.actor_name ? ` <span style="color:${userColor(lastBid.actor_name)}">(${escapeHtml(lastBid.actor_name)})</span>` : ""}` : `Next: ${fmtINR(lot.next_min_bid_lakhs)}`}
+                </div>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+                <div class="text-[11px] uppercase text-slate-400">Live Fair Value</div>
+                <div class="mt-1 font-mono text-xl font-bold tabular-nums text-sky-300">${fmtINR(val.fair_value_lakhs)}</div>
+                <div class="mt-0.5 text-xs text-slate-400">Inflation ×${val.scarcity_multiplier.toFixed(2)}</div>
+              </div>
+              <div class="rounded-lg border border-emerald-500/30 bg-emerald-950/20 p-3">
+                <div class="text-[11px] uppercase text-emerald-300">${selectedFranchise} MILP Ceiling</div>
+                <div class="mt-1 font-mono text-xl font-bold tabular-nums text-emerald-300">${fmtINR(val.max_bid_ceiling_lakhs)}</div>
+                <div class="mt-0.5 text-xs text-emerald-200/70">Solve ${val.solve_time_ms.toFixed(1)} ms</div>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+                <div class="text-[11px] uppercase text-slate-400">Max Legal Bid</div>
+                <div class="mt-1 font-mono text-xl font-bold tabular-nums text-slate-200">${fmtINR(val.max_legal_bid_lakhs)}</div>
+                <div class="mt-0.5 text-xs text-slate-400">After 18-slot reserve</div>
+              </div>
+              <div class="rounded-lg border border-slate-800 bg-slate-950/70 p-3">
+                <div class="text-[11px] uppercase text-slate-400">Squad Gain</div>
+                <div class="mt-1 font-mono text-xl font-bold tabular-nums text-amber-300">+${val.marginal_squad_gain.toFixed(2)}</div>
+                <div class="mt-0.5 text-xs text-slate-400">Base ${fmtINR(val.intrinsic_value_lakhs)}</div>
+              </div>
+            </div>
+
+            <div class="mt-5">
+              <div class="mb-1.5 flex items-center justify-between text-xs text-slate-400">
+                <span>Next Bid (${fmtINR(val.next_bid_lakhs)}) vs. MILP Walk-Away Ceiling</span>
+                <span class="font-mono text-slate-300">Ceiling: ${fmtINR(val.max_bid_ceiling_lakhs)}</span>
+              </div>
+              <div class="relative h-3.5 w-full overflow-hidden rounded-full bg-slate-800">
+                <div class="absolute inset-y-0 left-0 bg-emerald-500/30" style="width:${pct(val.max_bid_ceiling_lakhs)}%"></div>
+                <div class="absolute inset-y-0 w-0.5 bg-sky-400" style="left:${pct(val.fair_value_lakhs)}%"></div>
+                <div class="absolute inset-y-0 left-0 transition-all duration-200 ${barColor}" style="width:${pct(val.next_bid_lakhs)}%"></div>
+              </div>
+              <p class="mt-2.5 text-xs text-slate-300">${escapeHtml(val.recommendation_rationale)}</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-slate-100">⚡ Live Rival Bidding Threats</h3>
+                <span class="text-xs text-slate-400">At ${fmtINR(val.next_bid_lakhs)}</span>
+              </div>
+              <div class="space-y-2">
+                ${val.rival_threats.slice(0,5).map(r => `
+                  <div class="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-sm font-bold text-white">${r.franchise_code}</span>
+                        <span class="rounded border px-1.5 py-0.5 text-[10px] font-semibold ${threatBadge(r.threat_level)}">${r.threat_level}</span>
+                        <span class="font-mono text-xs text-slate-400">${(r.bid_probability*100).toFixed(0)}%</span>
+                      </div>
+                      <p class="truncate text-xs text-slate-400">${escapeHtml(r.reason)}</p>
+                    </div>
+                    <div class="ml-3 shrink-0 text-right">
+                      <div class="font-mono text-xs font-semibold text-slate-200">Ceil ${fmtINR(r.estimated_ceiling_lakhs)}</div>
+                      <div class="font-mono text-[11px] text-slate-500">Purse ${fmtINR(r.remaining_purse_lakhs)}</div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+
+            <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+              <div class="mb-3 flex items-center justify-between">
+                <h3 class="text-sm font-semibold text-slate-100">📈 Top Fallback Alternatives</h3>
+                <span class="text-xs text-slate-400">If you pass</span>
+              </div>
+              <div class="space-y-2">
+                ${val.fallback_targets.map(fb => `
+                  <div class="flex items-center justify-between rounded-lg border border-slate-800/80 bg-slate-950/60 px-3 py-2">
+                    <div class="min-w-0">
+                      <div class="flex items-center gap-2">
+                        <span class="font-mono text-xs text-slate-500">#${fb.lot_number}</span>
+                        <span class="truncate text-sm font-medium text-white">${escapeHtml(fb.full_name)}</span>
+                        <span class="rounded bg-slate-800 px-1.5 py-0.5 text-[10px] text-slate-300">${fb.is_overseas ? fb.nationality.slice(0,3).toUpperCase() : "IND"}</span>
+                      </div>
+                      <div class="text-xs text-slate-400">VORP ${fb.vorp_overall.toFixed(1)} · Match ${(fb.similarity_score*100).toFixed(0)}%</div>
+                    </div>
+                    <div class="ml-3 shrink-0 text-right">
+                      <div class="font-mono text-xs font-semibold text-sky-300">Est. ${fmtINR(fb.expected_price_lakhs)}</div>
+                      <div class="font-mono text-[11px] ${fb.projected_savings_lakhs >= 0 ? "text-emerald-400" : "text-rose-400"}">
+                        ${fb.projected_savings_lakhs >= 0 ? `Save ${fmtINR(fb.projected_savings_lakhs)}` : `+${fmtINR(Math.abs(fb.projected_savings_lakhs))}`}
+                      </div>
+                    </div>
+                  </div>
+                `).join("")}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderMatrix() {
+      const el = document.getElementById("panel-matrix");
+      el.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h3 class="text-sm font-semibold text-slate-100">10-Franchise Purse, Slots &amp; Squad Gap Heatmap</h3>
+              <p class="text-xs text-slate-400">Click any team row to switch your personal war-room view (doesn't change other users' views).</p>
+            </div>
+          </div>
+          <div class="overflow-x-auto">
+            <table class="w-full border-collapse text-left text-xs">
+              <thead>
+                <tr class="border-b border-slate-800 text-[11px] uppercase text-slate-400">
+                  <th class="py-2 pr-3">Team</th>
+                  <th class="px-2 py-2 text-right">Purse</th>
+                  <th class="px-2 py-2 text-right">Slots</th>
+                  <th class="px-2 py-2 text-right">OS</th>
+                  <th class="px-2 py-2 text-right">Max IND</th>
+                  ${ARCHETYPES.map(a => `<th class="px-1 py-2 text-center font-mono">${ARCH_SHORT[a]}</th>`).join("")}
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/70">
+                ${state.franchises.map(f => {
+                  const sel = f.code === selectedFranchise;
+                  return `
+                    <tr onclick="switchFranchise('${f.code}')" class="cursor-pointer transition ${sel ? "bg-emerald-950/35 ring-1 ring-inset ring-emerald-500/40" : "hover:bg-slate-800/50"}">
+                      <td class="py-2 pr-3">
+                        <div class="flex items-center gap-2">
+                          <span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${f.primary_color}"></span>
+                          <span class="font-mono font-bold text-white">${f.code}</span>
+                          ${sel ? `<span class="rounded bg-emerald-500/20 px-1 py-0.5 text-[10px] font-semibold text-emerald-300">WAR ROOM</span>` : ""}
+                        </div>
+                      </td>
+                      <td class="px-2 py-2 text-right font-mono font-semibold tabular-nums text-white">${fmtINR(f.remaining_purse_lakhs)}</td>
+                      <td class="px-2 py-2 text-right font-mono tabular-nums text-slate-300">${f.squad_count}/25</td>
+                      <td class="px-2 py-2 text-right font-mono tabular-nums text-amber-300">${f.overseas_count}/8</td>
+                      <td class="px-2 py-2 text-right font-mono tabular-nums text-slate-300">${fmtINR(f.max_legal_bid_indian_lakhs)}</td>
+                      ${ARCHETYPES.map(a => {
+                        const u = f.archetype_gap_urgency?.[a] ?? 0;
+                        return `<td class="px-1 py-1.5 text-center"><div class="mx-auto w-9 rounded border py-0.5 font-mono text-[10px] font-semibold tabular-nums ${gapColor(u)}">${(u*100).toFixed(0)}</div></td>`;
+                      }).join("")}
+                    </tr>
+                  `;
+                }).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderScarcity() {
+      const el = document.getElementById("panel-scarcity");
+      const sc = state.scarcity;
+      const filtered = players.filter(p => {
+        if (statusFilter !== "ALL" && p.auction_status !== statusFilter) return false;
+        if (archFilter !== "ALL" && !(archFilter in p.tactical_archetypes)) return false;
+        if (searchQuery && !p.full_name.toLowerCase().includes(searchQuery.toLowerCase())) return false;
+        return true;
+      });
+
+      el.innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-slate-100">Live Supply-Scarcity &amp; Market Inflation Radar</h3>
+            <span class="font-mono text-xs text-slate-300">Liquidity ×${sc.liquidity_ratio.toFixed(2)} · Open ${sc.total_open_slots} (${sc.total_open_overseas_slots} OS)</span>
+          </div>
+          <div class="grid grid-cols-1 gap-2.5 md:grid-cols-2">
+            ${sc.archetypes.map(a => {
+              const pct = Math.min(100, ((a.inflation_multiplier - 0.75) / 1.1) * 100);
+              const hot = a.inflation_multiplier >= 1.25;
+              const active = archFilter === a.archetype;
+              return `
+                <div onclick="toggleArch('${a.archetype}')" class="cursor-pointer rounded-lg border p-2.5 transition ${active ? "border-sky-500/60 bg-sky-950/30" : "border-slate-800/80 bg-slate-950/60 hover:border-slate-700"}">
+                  <div class="flex items-center justify-between text-xs">
+                    <span class="font-semibold text-slate-200">${ARCH_LABEL[a.archetype] || a.archetype}</span>
+                    <span class="font-mono font-bold ${hot ? "text-rose-400" : "text-emerald-300"}">×${a.inflation_multiplier.toFixed(2)}</span>
+                  </div>
+                  <div class="mt-1.5 h-1.5 w-full overflow-hidden rounded-full bg-slate-800">
+                    <div class="h-full rounded-full ${hot ? "bg-rose-500" : "bg-sky-400"}" style="width:${Math.max(8, pct)}%"></div>
+                  </div>
+                  <div class="mt-1.5 flex items-center justify-between text-[11px] text-slate-400">
+                    <span>Pool: ${a.remaining_total} (${a.remaining_indian} IND / ${a.remaining_overseas} OS)</span>
+                    <span>Neediest: ${a.neediest_franchises.join(", ") || "—"}</span>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div class="mb-3 flex flex-wrap items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-slate-100">IPL 2027 Shortlist (${filtered.length} / ${players.length})</h3>
+            <div class="flex items-center gap-2">
+              <input id="pl-search" value="${escapeHtml(searchQuery)}" oninput="searchQuery=this.value; renderScarcity()" placeholder="Search player..." class="rounded-lg border border-slate-700 bg-slate-950 px-3 py-1 text-xs text-slate-100" />
+              <select onchange="statusFilter=this.value; renderScarcity()" class="rounded-lg border border-slate-700 bg-slate-950 px-2 py-1 text-xs text-slate-200">
+                <option value="ALL" ${statusFilter==="ALL"?"selected":""}>All</option>
+                <option value="UPCOMING" ${statusFilter==="UPCOMING"?"selected":""}>Upcoming</option>
+                <option value="SOLD" ${statusFilter==="SOLD"?"selected":""}>Sold</option>
+                <option value="UNSOLD" ${statusFilter==="UNSOLD"?"selected":""}>Unsold</option>
+              </select>
+            </div>
+          </div>
+          <div class="max-h-72 overflow-y-auto">
+            <table class="w-full border-collapse text-left text-xs">
+              <thead class="sticky top-0 bg-slate-900 text-[11px] uppercase text-slate-400">
+                <tr class="border-b border-slate-800">
+                  <th class="py-2 pr-2">Lot</th><th class="px-2 py-2">Player</th><th class="px-2 py-2">Set</th><th class="px-2 py-2">Role</th>
+                  <th class="px-2 py-2 text-right">VORP</th><th class="px-2 py-2 text-right">Base</th><th class="px-2 py-2 text-right">Status</th><th class="py-2 pl-2 text-right">Action</th>
+                </tr>
+              </thead>
+              <tbody class="divide-y divide-slate-800/60">
+                ${filtered.slice(0, 80).map(p => `
+                  <tr class="hover:bg-slate-800/40">
+                    <td class="py-1.5 pr-2 font-mono text-slate-400">#${p.lot_number}</td>
+                    <td class="px-2 py-1.5 font-medium text-slate-100">${escapeHtml(p.full_name)} <span class="text-[10px] text-slate-400">(${p.is_overseas ? p.nationality.slice(0,3).toUpperCase() : "IND"})</span></td>
+                    <td class="px-2 py-1.5 font-mono text-slate-400">${p.set_code}</td>
+                    <td class="px-2 py-1.5 text-slate-300">${p.primary_role}</td>
+                    <td class="px-2 py-1.5 text-right font-mono text-emerald-300">${p.metrics.vorp_overall.toFixed(1)}</td>
+                    <td class="px-2 py-1.5 text-right font-mono text-slate-300">${fmtINR(p.base_price_lakhs)}</td>
+                    <td class="px-2 py-1.5 text-right font-mono">${p.auction_status === "SOLD" ? `<span class="text-emerald-300">${p.sold_to_franchise} · ${fmtINR(p.sold_price_lakhs)}</span>` : `<span class="text-slate-400">${p.auction_status}</span>`}</td>
+                    <td class="py-1.5 pl-2 text-right">${!state.active_lot && (p.auction_status==="UPCOMING"||p.auction_status==="RECALLED") ? `<button onclick="openSpecificLot('${p.id}')" class="rounded bg-slate-800 px-2 py-0.5 text-[11px] font-medium text-emerald-300 hover:bg-emerald-600 hover:text-white">Open</button>` : ""}</td>
+                  </tr>
+                `).join("")}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderOperator() {
+      const lot = state.active_lot;
+      const fMap = Object.fromEntries(state.franchises.map(f => [f.code, f]));
+      const latestUndo = [...state.recent_events].reverse().find(e => !e.is_voided && e.event_type !== "EVENT_VOIDED" && e.event_type !== "EVENT_CORRECTED");
+
+      document.getElementById("operator-console").innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/80 p-4">
+          <div class="mb-3 flex items-center justify-between">
+            <h3 class="text-sm font-semibold text-slate-100">⌨️ Shared Operator Console</h3>
+            <span class="font-mono text-[11px] text-slate-400">1-0 Bid · N Next · S Sold · U Unsold · Z Undo</span>
+          </div>
+          <div class="grid grid-cols-5 gap-2">
+            ${FRANCHISE_ORDER.map((code, idx) => {
+              const f = fMap[code];
+              const leading = lot?.leading_franchise === code;
+              const nextBid = lot?.next_min_bid_lakhs ?? 0;
+              const cap = lot?.is_overseas ? (f?.max_legal_bid_overseas_lakhs ?? 0) : (f?.max_legal_bid_indian_lakhs ?? 0);
+              const disabled = !lot || leading || cap < nextBid;
+              const scKey = idx === 9 ? "0" : String(idx + 1);
+              return `
+                <button ${disabled ? "disabled" : ""} onclick="placeBid('${code}')" class="rounded-lg border px-2 py-2 text-left transition ${
+                  leading ? "border-emerald-500 bg-emerald-500/20 text-emerald-200" :
+                  disabled ? "cursor-not-allowed border-slate-800 bg-slate-950/40 text-slate-600" :
+                  "border-slate-700 bg-slate-950 text-slate-100 hover:border-emerald-400 hover:bg-slate-800"
+                }">
+                  <div class="flex items-center justify-between">
+                    <span class="font-mono text-xs font-bold">${code}</span>
+                    <kbd class="rounded bg-slate-800 px-1 font-mono text-[10px] text-slate-400">${scKey}</kbd>
+                  </div>
+                  <div class="mt-0.5 font-mono text-[10px] text-slate-400">${f ? fmtINR(f.remaining_purse_lakhs) : "—"}</div>
+                </button>`;
+            }).join("")}
+          </div>
+          <div class="mt-3 grid grid-cols-4 gap-2">
+            <button ${lot ? "disabled" : ""} onclick="openNextLot()" class="rounded-lg border border-sky-500/40 bg-sky-500/15 px-2 py-2 text-xs font-semibold text-sky-200 hover:bg-sky-500/25 disabled:opacity-40">Next (N)</button>
+            <button ${(!lot || lot.bid_count===0) ? "disabled" : ""} onclick="sellLot()" class="rounded-lg bg-emerald-600 px-2 py-2 text-xs font-semibold text-white hover:bg-emerald-500 disabled:opacity-40">SOLD (S)</button>
+            <button ${(!lot || lot.bid_count>0) ? "disabled" : ""} onclick="markUnsold()" class="rounded-lg border border-amber-500/40 bg-amber-500/15 px-2 py-2 text-xs font-semibold text-amber-200 hover:bg-amber-500/25 disabled:opacity-40">Unsold (U)</button>
+            <button ${!latestUndo ? "disabled" : ""} onclick="voidEv('${latestUndo ? latestUndo.event_id : ""}')" class="rounded-lg border border-rose-500/40 bg-rose-500/15 px-2 py-2 text-xs font-semibold text-rose-200 hover:bg-rose-500/25 disabled:opacity-40">Undo (Z)</button>
+          </div>
+        </div>
+      `;
+
+      const pNameMap = Object.fromEntries(players.map(p => [p.id, p.full_name]));
+      const actors = Array.from(new Set(state.recent_events.map(e => e.actor_name).filter(Boolean)));
+      const filteredEvents = [...state.recent_events].reverse().filter(ev =>
+        userLogFilter === "ALL" || ev.actor_name === userLogFilter
+      );
+
+      document.getElementById("feed-tape").innerHTML = `
+        <div class="rounded-xl border border-slate-800 bg-slate-900/70 p-4">
+          <div class="mb-2.5 flex items-center justify-between gap-2">
+            <h3 class="text-sm font-semibold text-slate-100">Multiplayer Change Log &amp; Feeds</h3>
+            <select onchange="setUserLogFilter(this.value)" class="rounded border border-slate-700 bg-slate-950 px-2 py-0.5 text-[11px] text-slate-200">
+              <option value="ALL" ${userLogFilter==="ALL"?"selected":""}>All Users</option>
+              ${actors.map(a => `<option value="${escapeHtml(a)}" ${userLogFilter===a?"selected":""}>${escapeHtml(a)}</option>`).join("")}
+            </select>
+          </div>
+
+          <div class="mb-3 space-y-1">
+            ${state.feed_health.map(fh => `
+              <div class="flex items-center justify-between rounded-lg bg-slate-950/60 px-2.5 py-1 text-xs">
+                <div class="flex items-center gap-2">
+                  <span class="h-2 w-2 rounded-full ${fh.status==="LIVE" ? "bg-emerald-400" : fh.status==="DEGRADED" ? "bg-rose-400" : "bg-slate-500"}"></span>
+                  <span class="text-slate-300">${fh.adapter_name}</span>
+                </div>
+                <span class="font-mono text-[11px] text-slate-400">P${fh.priority} · ${fh.events_ingested} ev</span>
+              </div>
+            `).join("")}
+          </div>
+
+          <div class="max-h-72 space-y-1.5 overflow-y-auto font-mono text-[11px]">
+            ${filteredEvents.length === 0 ? `<div class="py-4 text-center text-slate-500">No changes logged yet.</div>` : filteredEvents.slice(0, 30).map(ev => {
+              const pname = ev.player_id && pNameMap[ev.player_id] ? pNameMap[ev.player_id] : "";
+              const actor = ev.actor_name || ev.source;
+              const col = userColor(actor);
+              const amt = typeof ev.payload?.bid_amount_lakhs === "number" ? fmtINR(ev.payload.bid_amount_lakhs)
+                        : typeof ev.payload?.sold_price_lakhs === "number" ? fmtINR(ev.payload.sold_price_lakhs) : "";
+              return `
+                <div class="rounded border border-slate-800/70 px-2.5 py-1.5 ${ev.is_voided ? "bg-rose-950/25 text-slate-500 line-through" : "bg-slate-950/60 text-slate-200"}">
+                  <div class="flex items-center justify-between gap-2">
+                    <span class="truncate font-semibold">
+                      #${ev.seq_id} ${ev.event_type}${ev.franchise_code ? ` [${ev.franchise_code}]` : ""}
+                    </span>
+                    <span class="shrink-0 font-bold text-emerald-300">${amt}</span>
+                  </div>
+                  <div class="mt-0.5 flex items-center justify-between gap-2 text-[10px]">
+                    <span class="truncate text-slate-400">${escapeHtml(pname || "—")}</span>
+                    <span class="shrink-0 rounded px-1.5 py-0.5 font-sans font-semibold" style="background:${col}22;color:${col}">by ${escapeHtml(actor)}</span>
+                  </div>
+                </div>`;
+            }).join("")}
+          </div>
+        </div>
+      `;
+    }
+
+    function updateReplayUI() {
+      const btn = document.getElementById("btn-replay-toggle");
+      btn.textContent = replayRunning ? "Pause" : "Run";
+      btn.className = replayRunning
+        ? "rounded bg-amber-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-amber-500"
+        : "rounded bg-emerald-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-emerald-500";
+      document.querySelectorAll(".spd-btn").forEach(b => {
+        const s = Number(b.dataset.speed);
+        b.className = s === replaySpeed
+          ? "spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] bg-sky-600 font-bold text-white"
+          : "spd-btn rounded px-1.5 py-0.5 font-mono text-[11px] text-slate-400 hover:text-slate-200";
+      });
+    }
+
+    window.openNextLot = () => apiPost("/api/operator/lot/open", {}).catch(() => {});
+    window.openSpecificLot = (id) => apiPost("/api/operator/lot/open", { player_id: id }).catch(() => {});
+    window.placeBid = (code) => apiPost("/api/operator/bid", { franchise_code: code }).catch(() => {});
+    window.sellLot = () => apiPost("/api/operator/lot/sell", {}).catch(() => {});
+    window.markUnsold = () => apiPost("/api/operator/lot/unsold").catch(() => {});
+    window.voidEv = (id) => id && apiPost(`/api/operator/events/${id}/void`, { reason: "Operator undo" }).catch(() => {});
+    window.toggleArch = (a) => { archFilter = archFilter === a ? "ALL" : a; renderScarcity(); };
+    window.switchFranchise = switchFranchise;
+    window.setUserLogFilter = (val) => { userLogFilter = val; renderOperator(); };
+
+    document.getElementById("btn-edit-name").addEventListener("click", () => openNameModal(true));
+    document.getElementById("name-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const val = document.getElementById("name-input").value.trim().slice(0, 40);
+      if (!val) return;
+      myUserName = val;
+      localStorage.setItem("ipl2027_user_name", myUserName);
+      updateMyNameUI();
+      closeNameModal();
+      if (ws && ws.readyState === WebSocket.OPEN) {
+        ws.send(JSON.stringify({ action: "set_user_name", user_name: myUserName }));
+      } else {
+        connectWS();
+      }
+    });
+
+    document.getElementById("franchise-select").addEventListener("change", (e) => switchFranchise(e.target.value));
+    function activateTab(nextTab) {
+      activeTab = nextTab;
+      const tabs = ["matrix", "squad", "scarcity"];
+      tabs.forEach(t => {
+        const panel = document.getElementById(`panel-${t}`);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === nextTab) {
+          panel.classList.remove("hidden");
+          btn.className = "rounded-lg bg-emerald-600 px-3 py-1.5 text-xs font-semibold text-white";
+        } else {
+          panel.classList.add("hidden");
+          btn.className = "rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-slate-400 hover:text-slate-200";
+        }
+      });
+      if (nextTab === "squad") renderSquad();
+      if (nextTab === "scarcity") renderScarcity();
+    }
+    document.getElementById("tab-matrix").addEventListener("click", () => activateTab("matrix"));
+    document.getElementById("tab-squad").addEventListener("click", () => activateTab("squad"));
+    document.getElementById("tab-scarcity").addEventListener("click", () => activateTab("scarcity"));
+
+    document.getElementById("btn-replay-toggle").addEventListener("click", async () => {
+      if (replayRunning) {
+        const st = await apiPost("/api/replay/pause");
+        replayRunning = st.running;
+      } else {
+        const st = await apiPost("/api/replay/start", { speed: replaySpeed });
+        replayRunning = st.running;
+      }
+      updateReplayUI();
+    });
+    document.getElementById("btn-replay-step").addEventListener("click", () => apiPost("/api/replay/step").catch(() => {}));
+    document.getElementById("btn-replay-reset").addEventListener("click", async () => {
+      await apiPost("/api/replay/reset");
+      replayRunning = false;
+      updateReplayUI();
+      fetchPlayers();
+    });
+    document.querySelectorAll(".spd-btn").forEach(b => {
+      b.addEventListener("click", async () => {
+        replaySpeed = Number(b.dataset.speed);
+        updateReplayUI();
+        if (replayRunning) await apiPost("/api/replay/start", { speed: replaySpeed });
+      });
+    });
+
+    window.addEventListener("keydown", (e) => {
+      if (["INPUT", "TEXTAREA", "SELECT"].includes(e.target?.tagName)) return;
+      if (!state) return;
+      const k = e.key.toLowerCase();
+      const lot = state.active_lot;
+      if (k === "n" && !lot) { e.preventDefault(); openNextLot(); }
+      else if (k === "s" && lot && lot.bid_count > 0) { e.preventDefault(); sellLot(); }
+      else if (k === "u" && lot && lot.bid_count === 0) { e.preventDefault(); markUnsold(); }
+      else if (k === "z") {
+        const latest = [...state.recent_events].reverse().find(ev => !ev.is_voided && ev.event_type !== "EVENT_VOIDED" && ev.event_type !== "EVENT_CORRECTED");
+        if (latest) { e.preventDefault(); voidEv(latest.event_id); }
+      } else if (lot && /^[0-9]$/.test(k)) {
+        const idx = k === "0" ? 9 : parseInt(k, 10) - 1;
+        const code = FRANCHISE_ORDER[idx];
+        if (code && code !== lot.leading_franchise) { e.preventDefault(); placeBid(code); }
+      }
+    });
+
+    updateMyNameUI();
+    fetchState();
+    fetchPlayers();
+    fetchReplayStatus();
+    if (!myUserName) {
+      openNameModal(false);
+    } else {
+      connectWS();
+    }
+  </script>
+</body>
+</html>
