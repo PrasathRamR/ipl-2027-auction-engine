@@ -12,13 +12,14 @@ from pathlib import Path
 
 PURSE_CAP_LAKHS = 13000
 
-# Official IPL 2027 pre-auction purse breakdown (total remaining = 29,795 Lakhs = ₹297.95 Cr)
+# Official IPL 2027 pre-auction purse breakdown (total remaining = 29,560 Lakhs = ₹295.60 Cr)
+# Source: https://www.iplt20.com/auction/2027/teams?team=MI
 OFFICIAL_REMAINING_PURSE_LAKHS: dict[str, int] = {
     "LSG": 4745,
     "KKR": 4165,
     "SRH": 4015,
     "DC": 3950,
-    "MI": 3260,
+    "MI": 3025,
     "CSK": 2805,
     "RR": 2705,
     "PBKS": 1860,
@@ -323,7 +324,7 @@ def main() -> None:
         total_open_os += 8 - os_cnt
         total_retained += ind_cnt + os_cnt
 
-    assert total_rem == 29795, f"Expected 29795L combined purse, got {total_rem}L"
+    assert total_rem == 29560, f"Expected 29560L combined purse, got {total_rem}L"
     assert total_open == 66, f"Expected 66 open slots, got {total_open}"
     assert total_open_os == 25, f"Expected 25 open OS slots, got {total_open_os}"
     assert total_retained == 184, f"Expected 184 retained players, got {total_retained}"

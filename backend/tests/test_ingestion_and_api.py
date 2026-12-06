@@ -31,9 +31,14 @@ def test_hybrid_priority_deduplication_and_websocket(tmp_path: Path):
         assert sum(1 for p in players if p["is_overseas"]) == 74
 
         state0 = client.get("/api/state?franchise=RCB").json()
-        assert state0["auction_summary"]["total_remaining_purse_lakhs"] == 29795
+        assert state0["auction_summary"]["total_remaining_purse_lakhs"] == 29560
         assert state0["scarcity"]["total_open_slots"] == 66
         assert state0["scarcity"]["total_open_overseas_slots"] == 25
+
+        mi = next(f for f in state0["franchises"] if f["code"] == "MI")
+        assert mi["remaining_purse_lakhs"] == 3025
+        assert mi["squad_count"] == 16
+        assert mi["overseas_count"] == 6
 
         csk_squad = client.get("/api/franchises/CSK/squad").json()
         assert len(csk_squad["retained_players"]) == 19
@@ -210,7 +215,7 @@ def test_full_282_player_mini_auction_dry_run_invariants(tmp_path: Path):
         ]
         assert len(sold_players) > 0
         assert len(sold_players) <= 66
-        # Conservation of purse: initial 29795L == remaining + total_sold_spend
+        # Conservation of purse: initial 29560L == remaining + total_sold_spend
         rem_purse = sum(f.remaining_purse_lakhs for f in state.franchises.values())
         total_spend = sum(p.sold_price_lakhs or 0 for p in sold_players)
-        assert rem_purse + total_spend == 29795
+        assert rem_purse + total_spend == 29560
