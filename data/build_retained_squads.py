@@ -188,7 +188,7 @@ RAW_SQUADS: dict[str, list[tuple]] = {
         ("Xavier Bartlett", "Australia", "BOWLER", "RETAINED", 7.7, {"PP_PACER": 0.82, "DEATH_PACER": 0.62}, False),
         ("Harnoor Pannu", "India", "BATTER", "RETAINED", 6.1, {"PP_OPENER": 0.58}, False),
         ("Musheer Khan", "India", "ALL_ROUNDER", "RETAINED", 6.8, {"SPIN_AR": 0.66, "ANCHOR_TOP": 0.64}, False),
-        ("Suryansh Shedge", "India", "ALL_ROUNDER", "RETAINED", 6.9, {"PACE_AR": 0.68, "FINISHER": 0.68}, False),
+        ("Gurnoor Singh Brar", "India", "BOWLER", "TRADED_IN", 6.3, {"PP_PACER": 0.60}, False),
     ],
     "GT": [
         ("Shubman Gill", "India", "BATTER", "RETAINED", 9.2, {"PP_OPENER": 0.92, "ANCHOR_TOP": 0.96}, True),
@@ -208,7 +208,7 @@ RAW_SQUADS: dict[str, list[tuple]] = {
         ("Kumar Kushagra", "India", "WICKETKEEPER", "RETAINED", 6.6, {"WK_BATTER": 0.64, "FINISHER": 0.58}, False),
         ("Jayant Yadav", "India", "ALL_ROUNDER", "RETAINED", 6.4, {"SPIN_AR": 0.62, "QUALITY_SPINNER": 0.60}, False),
         ("Manav Suthar", "India", "BOWLER", "RETAINED", 6.8, {"QUALITY_SPINNER": 0.68}, False),
-        ("Gurnoor Singh Brar", "India", "BOWLER", "RETAINED", 6.3, {"PP_PACER": 0.60}, False),
+        ("Suryansh Shedge", "India", "ALL_ROUNDER", "TRADED_IN", 6.9, {"PACE_AR": 0.68, "FINISHER": 0.68}, False),
         ("Ashok Sharma", "India", "BOWLER", "RETAINED", 6.2, {"DEATH_PACER": 0.58, "PP_PACER": 0.56}, False),
         ("Mohammed Arshad Khan", "India", "ALL_ROUNDER", "RETAINED", 7.1, {"PP_PACER": 0.72, "PACE_AR": 0.64}, False),
         ("Nishant Sindhu", "India", "ALL_ROUNDER", "RETAINED", 6.7, {"SPIN_AR": 0.66}, False),

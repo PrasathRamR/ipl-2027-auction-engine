@@ -1859,16 +1859,15 @@
       }
     },
     {
-      "full_name": "Suryansh Shedge",
+      "full_name": "Gurnoor Singh Brar",
       "nationality": "India",
       "is_overseas": false,
-      "primary_role": "ALL_ROUNDER",
-      "acquisition_type": "RETAINED",
+      "primary_role": "BOWLER",
+      "acquisition_type": "TRADED_IN",
       "is_captain": false,
-      "vorp_overall": 6.9,
+      "vorp_overall": 6.3,
       "tactical_archetypes": {
-        "PACE_AR": 0.68,
-        "FINISHER": 0.68
+        "PP_PACER": 0.6
       }
     }
   ],
@@ -2095,15 +2094,16 @@
       }
     },
     {
-      "full_name": "Gurnoor Singh Brar",
+      "full_name": "Suryansh Shedge",
       "nationality": "India",
       "is_overseas": false,
-      "primary_role": "BOWLER",
-      "acquisition_type": "RETAINED",
+      "primary_role": "ALL_ROUNDER",
+      "acquisition_type": "TRADED_IN",
       "is_captain": false,
-      "vorp_overall": 6.3,
+      "vorp_overall": 6.9,
       "tactical_archetypes": {
-        "PP_PACER": 0.6
+        "PACE_AR": 0.68,
+        "FINISHER": 0.68
       }
     },
     {
