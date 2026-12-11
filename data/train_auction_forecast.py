@@ -93,20 +93,6 @@ def band(pred, reserve):
     return [min(hi,max(lo,med)),lo,hi]
 
 
-def buyer_scores(history,row,years):
-    counts,overall=Counter(),Counter()
-    for year in years:
-        w=.82**(max(years)-year) * (.65 if year==2025 else 1)
-        for old in history[year]:
-            t=old.get("winning_team")
-            if t not in TEAMS: continue
-            overall[t]+=w
-            if row["primary_role"]==old["primary_role"] and row["is_overseas"]==old["is_overseas"]: counts[t]+=w
-    total=sum(overall.values())
-    values=[counts[t]+20*overall[t]/total+1 for t in TEAMS]
-    return [round(v/sum(values),5) for v in values]
-
-
 def evidence(history,row,last):
     pool=[p for year,rows in history.items() if year!=2025 for p in rows
           if p["primary_role"]==row["primary_role"] and p["is_capped"]==row["is_capped"]
@@ -154,7 +140,7 @@ def main():
         if key in forecasts: raise ValueError(f"Duplicated lot {key}")
         forecasts[key]={"name":row["full_name"],"base":row["base_price_lakhs"],
                         "band":band(q,row["base_price_lakhs"]),"sale_score":round(float(p),4),
-                        "team_prior":buyer_scores(history,row,years),"reason":evidence(history,row,previous)}
+                        "reason":evidence(history,row,previous)}
     output={"version":"2027-preauction-v2","teams":list(TEAMS),"backtest":backtest(history),
             "max_width_lakhs":MAX_WIDTH,"unsold_below":UNSOLD_BELOW,"sold_above":SOLD_ABOVE,
             "sources":{"results":SOURCES,"shortlists":PDF},"lots":forecasts}
