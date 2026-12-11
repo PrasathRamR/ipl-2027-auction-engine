@@ -58,18 +58,18 @@ Replace any of these files in `data/` and trigger `POST /api/replay/reset?reseed
 
 ## Pre-auction forecasts
 
-Open **Auction Predictions** in the war room. Every official 2027 shortlisted lot has a typical and a wider sale-price interval. Both are conditional on a sale; there is no sale probability estimate because the training feed contains successful auctions, not a complete set of unsold outcomes. Price bands are pre-auction forecasts, not live bids. The app shows actual outcomes once known.
+Open **Auction Predictions** in the war room. Every official 2027 lot has a sale outlook, a price band if sold (maximum width: ₹2 crore), a player-specific explanation, and eligible team fits. Historical comparable counts use prior mini-auctions. An “unsold” prediction means no purchase, including shortlisted players not called. The app shows actual outcomes once available.
 
-The price model fits gradient-boosted quantiles of log(sale price / reserve) using reserve, role, capped/overseas status, auction format, and earlier observed purchases of the same player. It excludes invalid historical records and never uses a same-season result as an input. It applies split-conformal padding for a nominal 95% wider range, which does not guarantee 95% coverage across auction seasons. For production, price fitting uses 2022–2025 records and calibration uses 2026. The displayed historical check fits on 2022–2023, calibrates on 2024 and evaluates 2026; 2025 is used only for pre-existing price history and historical team preferences during that evaluation. Official annual sold lists are linked in the forecast artifact.
+The model joins the 2023–2026 official pre-auction shortlists and official sold lists by player identity. Two purchases absent from their season’s published shortlist are excluded (Shivam Singh, 2023; Jofra Archer, 2025). The classifier uses reserve, role, capped/overseas status, auction format, set/lot position, age and known prior auction sales. Sale scores under 0.30 yield “Likely unsold”; scores at least 0.60 yield “Likely sold”; the rest are “Uncertain”. The price model uses gradient-boosted quantiles fitted on purchased players only and chooses a compact band above the reserve. It favors the narrowest interval spanning 70% predicted mass when it fits, otherwise the 200-lakh interval containing the most predicted quantile points. This is not a guaranteed coverage level.
 
-Team rankings combine a learned historical buying prior with current role gaps and affordability. They exclude teams without an eligible slot or legal bid at reserve. The per-team band is the affordable portion of the typical market band, not a separately trained team price. Winning bidders are not the same as all interested teams. Historical winner hit rates apply to the historical prior alone, not the live ranking.
+For the reported backtest, 2023–2025 are used to fit and 2026 is held out. The production forecasts fit through 2026. The app reports price coverage on sold players and precision on likely-unsold calls separately. Team fits combine historical buying patterns with current role gaps and legal caps; these are not confirmed interest or winner probabilities.
 
-To regenerate (Python 3.12 recommended):
+To regenerate (Python 3.12 and Poppler’s `pdftotext`):
 
 ```bash
 python -m pip install numpy==2.5.5 scipy==1.18.1 scikit-learn==1.8.0
 python data/train_auction_forecast.py
-cd frontend && node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/forecast.test.mjs
+cd frontend && node --experimental-strip-types --test tests/forecast.test.mjs
 ```
 
-The generated JSON is served by `GET /api/forecasts`. Refresh it if the official shortlist changes; the UI will not apply a known player's forecast to a replacement lot or changed reserve.
+Source links and backtest statistics are available at `GET /api/forecasts`. Regenerate if the official shortlist changes; the app rejects a forecast if a lot’s name or reserve no longer matches.
