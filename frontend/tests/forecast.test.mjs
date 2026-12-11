@@ -4,12 +4,13 @@ import assert from 'node:assert/strict';
 import { matchForecast, predictedOutcome, shortlist } from '../src/lib/engine/forecast.ts';
 
 const forecast = JSON.parse(readFileSync(new URL('../src/data/auction_forecasts_2027.json', import.meta.url)));
-const lot = { name: 'Test Player', base: 50, band: [70, 55, 85], sale_score: 0.25, team_prior: [0.2, 0.1] };
+const lot = { name: 'Test Player', base: 50, band: [70, 55, 85], sale_score: 0.25 };
 const player = { lot_number: 1, full_name: lot.name, base_price_lakhs: lot.base, auction_status: 'UPCOMING',
   is_overseas: true, tactical_archetypes: { FINISHER: 1 } };
 const team = (code, cap, need = 0.5) => ({ code, open_slots: 1, open_overseas_slots: 1,
   max_legal_bid_overseas_lakhs: cap, max_legal_bid_indian_lakhs: cap,
-  archetype_gap_urgency: { FINISHER: need } });
+  archetype_coverage: { FINISHER: 2 * (1 - need) } });
+const targets = { FINISHER: 2, SPIN_AR: 1.2 };
 
 test('all 282 forecasts respect the 200-lakh cap, reserve, and explanation invariants', () => {
   assert.equal(Object.keys(forecast.lots).length, 282);
@@ -24,8 +25,7 @@ test('all 282 forecasts respect the 200-lakh cap, reserve, and explanation invar
     assert.ok(x.sale_score >= 0 && x.sale_score <= 1);
     assert.ok(x.reason.role && x.reason.group && x.reason.age > 0);
     assert.ok(x.reason.peer_sold <= x.reason.peer_count);
-    assert.ok(x.team_prior.every(p => p > 0 && p < 1));
-    assert.ok(Math.abs(1 - x.team_prior.reduce((a, b) => a + b, 0)) < 0.001);
+    assert.equal(x.team_prior, undefined);
   }
   assert.ok(Object.values(forecast.lots).some(x => predictedOutcome(x, forecast) === 'Likely unsold'));
 });
@@ -44,14 +44,38 @@ test('rejects forecast mapping for a changed player or reserve', () => {
 });
 
 test('filters illegal fits and clips the market band at the franchise cap', () => {
-  const fits = shortlist(player, lot, ['A', 'B'], [
+  const fits = shortlist(player, lot, [
     team('A', 65, 1), team('B', 52),
     { ...team('OS', 150, 1), open_overseas_slots: 0 },
     { ...team('FULL', 150, 1), open_slots: 0 }, team('LOW', 49, 1),
-  ]);
+  ], targets);
   assert.deepEqual(fits.map(f => f.code), ['A', 'B']);
   assert.deepEqual(fits[0].affordableBand, [55, 65]);
   assert.equal(fits[1].affordableBand, null);
-  assert.deepEqual(shortlist({ ...player, auction_status: 'SOLD' }, lot, ['A'], [team('A', 99)]), []);
-  assert.equal(shortlist({ ...player, auction_status: 'ON_HAMMER' }, lot, ['A'], [team('A', 99)]).length, 1);
+  assert.deepEqual(shortlist({ ...player, auction_status: 'SOLD' }, lot, [team('A', 99)], targets), []);
+  assert.equal(shortlist({ ...player, auction_status: 'ON_HAMMER' }, lot, [team('A', 99)], targets).length, 1);
+});
+
+
+test('current demand wins over both prior affiliation and a much larger purse', () => {
+  const priorTeam = { ...team('CSK', 5000, 0.1), archetype_gap_urgency: { FINISHER: 1 } };
+  const demandingTeam = team('PBKS', 60, 0.7);
+  const oldBias = { ...lot, team_prior: [1, 0] };
+  const result = shortlist({ ...player, prev_team_2026: 'CSK' }, oldBias, [priorTeam, demandingTeam], targets);
+  assert.deepEqual(result.map(f => f.code), ['PBKS', 'CSK']);
+  assert.equal(result[0].needs[0].role, 'FINISHER');
+  assert.equal(result[0].needs[0].deficit, 0.7);
+});
+
+test('fully covered or unrelated roles cannot make the shortlist', () => {
+  const noGap = { ...team('CSK', 5000, 0), archetype_coverage: { FINISHER: 2, SPIN_AR: 0 } };
+  assert.deepEqual(shortlist(player, lot, [noGap], targets), []);
+  const afterBuy = { ...team('PBKS', 200, 0.7), archetype_coverage: { FINISHER: 2.2 } };
+  assert.deepEqual(shortlist(player, lot, [afterBuy], targets), []);
+});
+
+test('affordability breaks a need tie without changing the need score', () => {
+  const out = shortlist(player, lot, [team('A', 54), team('B', 100)], targets);
+  assert.deepEqual(out.map(f => f.code), ['B', 'A']);
+  assert.equal(out[0].need, out[1].need);
 });

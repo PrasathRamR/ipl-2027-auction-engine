@@ -3,7 +3,8 @@
 import { useEffect, useState } from "react";
 import type { FranchiseStateView, PlayerView } from "@/types/auction";
 import { matchForecast, predictedOutcome, shortlist, type AuctionForecast, type LotForecast } from "@/lib/engine/forecast";
-import { formatINR } from "@/lib/format";
+import { ARCHETYPE_LABELS, formatINR } from "@/lib/format";
+import config from "@/data/ipl_2027_config.json";
 
 const PAGE_SIZE = 20;
 const range = (low: number, high: number) =>
@@ -59,7 +60,7 @@ export function AuctionPredictions({ players, franchises }: {
     .sort((a, b) => a.lot_number - b.lot_number)
     .map((player) => {
       const lot = matchForecast(player, forecast);
-      return { player, lot, outcome: lot ? predictedOutcome(lot, forecast) : null, fits: lot ? shortlist(player, lot, forecast.teams, franchises) : [] };
+      return { player, lot, outcome: lot ? predictedOutcome(lot, forecast) : null, fits: lot ? shortlist(player, lot, franchises, config.ideal_starter_targets) : [] };
     }).filter(({ fits, outcome }) => (!team || fits.some((f) => f.code === team)) && (!outcomeFilter || outcome === outcomeFilter));
   const pages = Math.max(1, Math.ceil(candidates.length / PAGE_SIZE));
   const currentPage = Math.min(page, pages - 1);
@@ -69,7 +70,7 @@ export function AuctionPredictions({ players, franchises }: {
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-4" aria-label="Auction predictions">
       <div>
         <h2 className="text-lg font-semibold">Auction Predictions</h2>
-        <p className="mt-1 text-xs text-slate-300">Every price range is at most ₹2 crore wide and assumes the player sells. “Likely unsold” means the model expects no purchase, including players who may not be called. Team fits are based on squad needs and bid limits, not confirmed interest.</p>
+        <p className="mt-1 text-xs text-slate-300">Every price range is at most ₹2 crore wide and assumes the player sells. “Likely unsold” means the model expects no purchase, including players who may not be called. Team fits rank live role gaps first. Only legal bidders with a matching gap are shown; previous teams get no preference.</p>
       </div>
       <details className="rounded-lg bg-slate-950 p-3 text-xs text-slate-300">
         <summary className="cursor-pointer font-semibold">Read the {bt.season} backtest</summary>
@@ -99,7 +100,7 @@ export function AuctionPredictions({ players, franchises }: {
             <th scope="col" className="p-2">Player / reserve</th>
             <th scope="col" className="p-2">Pre-auction outlook</th>
             <th scope="col" className="p-2">Price if sold</th>
-            <th scope="col" className="p-2">Top team fits / affordable range</th>
+            <th scope="col" className="p-2">Teams that need this role</th>
           </tr></thead>
           <tbody>
             {candidates.slice(currentPage * PAGE_SIZE, (currentPage + 1) * PAGE_SIZE).map(({ player, lot, fits, outcome }) => (
@@ -120,8 +121,12 @@ export function AuctionPredictions({ players, franchises }: {
                     : player.auction_status === "UNSOLD" ? <span>Unsold</span>
                     : fits.length ? <ul className="space-y-1">
                       {fits.map((f) => <li key={f.code}><strong>{f.code}</strong>{" "}
-                        <span className="text-slate-300">{f.affordableBand ? range(f.affordableBand[0], f.affordableBand[1]) : `Cap ${formatINR(f.cap)}, below forecast range`}</span></li>)}
-                    </ul> : <span className="text-slate-400">No eligible team at reserve</span>}
+                        <span className="text-slate-300">{f.affordableBand ? range(f.affordableBand[0], f.affordableBand[1]) : `Cap ${formatINR(f.cap)}, below forecast range`}</span>
+                        <div className="text-slate-400">{f.needs.slice(0, 2).map((n) =>
+                          `${ARCHETYPE_LABELS[n.role] ?? n.role}: ${Math.max(1, Math.round(n.deficit * 100))}% below target`
+                        ).join(" · ")}</div>
+                      </li>)}
+                    </ul> : <span className="text-slate-400">No eligible team with a matching squad gap</span>}
                   </td>
                 </> : <td colSpan={3} className="p-2 text-slate-400">No forecast matching the current lot</td>}
               </tr>
