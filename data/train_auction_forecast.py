@@ -1,190 +1,166 @@
-"""Reproduce pre-auction forecasts from official IPL sold records and the 2027 list."""
+"""Fit sale likelihood and a price band capped at 200 lakh, conditional on sale."""
 from __future__ import annotations
 
 import argparse
 import csv
 import json
 import math
-import re
-import unicodedata
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
-from urllib.request import urlopen
 
 import numpy as np
-from sklearn.ensemble import GradientBoostingRegressor
+from sklearn.ensemble import GradientBoostingClassifier, GradientBoostingRegressor
+from sklearn.metrics import average_precision_score, brier_score_loss, roc_auc_score
 
-ROOT = Path(__file__).resolve().parents[1]
-YEARS = (2022, 2023, 2024, 2025, 2026)
-MEGA = {2022, 2025}
+from import_auction_training import PDF, ROOT, SOURCES, load_outcomes, normalized
+
 ROLES = ("BATTER", "BOWLER", "ALL_ROUNDER", "WICKETKEEPER")
 TEAMS = ("CSK", "DC", "GT", "KKR", "LSG", "MI", "PBKS", "RR", "RCB", "SRH")
-SOURCES = {year: f"https://www.iplt20.com/auction/{year}" for year in YEARS}
-EXPECTED_SALES = dict(zip(YEARS, (204, 80, 72, 182, 77)))
+MAX_WIDTH = 200
+UNSOLD_BELOW = .30
+SOLD_ABOVE = .60
+QUANTILES = np.array([.05,.10,.15,.20,.25,.30,.35,.40,.45,.50,.55,.60,.65,.70,.75,.80,.85,.90,.95])
+PARAMS = dict(n_estimators=90, learning_rate=.045, max_depth=2, min_samples_leaf=15, random_state=27)
 
 
-def normalized(name):
-    return "".join(c for c in unicodedata.normalize("NFKD", name).casefold() if c.isalnum())
+def normalize_row(r):
+    row=dict(r)
+    for k in ("age","base_price_lakhs","set_number","lot_number"): row[k]=int(row[k])
+    for k in ("is_capped","is_overseas"):row[k]=str(row[k]).lower()=="true"
+    return row
 
 
-def field(row, camel, snake):
-    return row[camel] if camel in row else row[snake]
+def prepare(rows, season, history):
+    max_lot=max(r["lot_number"] for r in rows)
+    # A previous auction price is used only when the name/country identifies one player.
+    duplicate=Counter((normalized(r["full_name"]),r["nationality"]) for r in rows)
+    features, previous=[], []
+    for r in rows:
+        key=normalized(r["full_name"]),r["nationality"]
+        last=history.get(key) if duplicate[key]==1 else None
+        previous.append(last)
+        group=r["set_code"]
+        features.append([math.log1p(r["base_price_lakhs"]),r["is_capped"],r["is_overseas"],
+                         season==2025,*[r["primary_role"]==v for v in ROLES],r["age"],
+                         r["lot_number"]/max_lot,group.startswith("M"),
+                         math.log1p(last[1]) if last else 0,bool(last)])
+    return np.array(features,dtype=float),previous
 
 
-def role(row):
-    return str(field(row, "role", "primary_role")).upper().replace("-", "_").replace(" ", "_")
-
-
-def flag(row, camel, snake):
-    return str(field(row, camel, snake)).lower() == "true"
-
-
-def base(row):
-    return round(row["basePrice"] * 100) if "basePrice" in row else int(row["base_price_lakhs"])
-
-
-def sold(row):
-    return round(row["winningBid"] * 100)
-
-
-def name(row):
-    return normalized(field(row, "displayName", "full_name"))
-
-
-def features(row, previous, year):
-    prices = previous.get(name(row), ())
-    return [math.log1p(base(row)), flag(row, "capped", "is_capped"),
-            flag(row, "isOverseas", "is_overseas"), year in MEGA,
-            *(role(row) == key for key in ROLES), bool(prices),
-            math.log1p(prices[-1]) if prices else 0,
-            math.log1p(float(np.median(prices))) if prices else 0]
-
-
-def fetch_rows(year, cache):
-    if cache:
-        html = (cache / f"{year}.html").read_text()
-    else:
-        with urlopen(SOURCES[year], timeout=30) as response:
-            html = response.read().decode()
-    for match in re.finditer(r"self\.__next_f\.push\((\[1,.*?\])\)</script>", html):
-        payload = json.loads(match[1])[1]
-        tag = re.search(r'"soldPlayers":\[', payload)
-        if tag:
-            rows, _ = json.JSONDecoder().raw_decode(payload[tag.end() - 1:])
-            if len(rows) == EXPECTED_SALES[year] and all(r.get("status") == "sold" for r in rows):
-                if len({name(r) for r in rows}) != len(rows):
-                    raise ValueError(f"{year}: ambiguous player names")
-                # Zero/missing reserve, invalid role or amount are not usable price examples.
-                valid = [r for r in rows if 0 < base(r) <= sold(r) and role(r) in ROLES
-                         and r["soldTeam"]["shortName"] in TEAMS]
-                if not valid:
-                    raise ValueError(f"{year}: no valid historical records")
-                return valid
-    raise ValueError(f"{year}: incomplete official sold list")
-
-
-def price_matrix(history, fit_years, target, year, lookup_years=None):
-    prev = defaultdict(list)
-    x, y = [], []
-    for season in sorted(lookup_years if lookup_years is not None else fit_years):
-        rows = history[season]
-        if season in fit_years:
-            x.extend(features(r, prev, season) for r in rows)
-            y.extend(math.log(sold(r) / base(r)) for r in rows)
+def fit(history, years, season, target):
+    previous={}
+    x,y,prices,weight=[],[],[],[]
+    for year in years:
+        rows=history[year]
+        z,_=prepare(rows,year,previous)
+        for row, feats in zip(rows,z):
+            amount=row["sold_price_lakhs"]
+            y.append(amount is not None)
+            x.append(feats)
+            prices.append(amount or 0)
+            weight.append(.85**(max(years)-year) * (.65 if year==2025 else 1))
+        counts=Counter((normalized(r["full_name"]),r["nationality"]) for r in rows)
         for r in rows:
-            prev[name(r)].append(sold(r))
-    z = [features(r, prev, year) for r in target]
-    model_params = dict(n_estimators=90, learning_rate=.045, max_depth=2,
-                        min_samples_leaf=15, random_state=27)
-    models = [GradientBoostingRegressor(loss="quantile", alpha=q, **model_params).fit(x, y)
-              for q in (.10, .25, .50, .75, .90)]
-    # Sort crossed quantiles before calibration; the reserve is a strict floor.
-    return np.sort(np.maximum(0, np.column_stack([m.predict(z) for m in models])), axis=1)
+            key=normalized(r["full_name"]),r["nationality"]
+            if counts[key]==1 and r["sold_price_lakhs"] is not None:
+                previous[key]=year,r["sold_price_lakhs"]
+    xt, last=prepare(target,season,previous)
+    x,y,prices,weight=np.array(x),np.array(y),np.array(prices),np.array(weight)
+    sale=GradientBoostingClassifier(**PARAMS).fit(x,y,sample_weight=weight).predict_proba(xt)[:,1]
+    # Fit absolute log prices; then enforce each upcoming player's reserve floor.
+    q=[]
+    for level in QUANTILES:
+        model=GradientBoostingRegressor(loss="quantile",alpha=float(level),**PARAMS)
+        model.fit(x[y],np.log(prices[y]),sample_weight=weight[y])
+        q.append(np.exp(model.predict(xt)))
+    return sale,np.sort(np.array(q).T,axis=1),last
 
 
-def calibrate(q, rows):
-    truth = np.array([math.log(sold(r) / base(r)) for r in rows])
-    errors = np.maximum(0, np.maximum(q[:, 0] - truth, truth - q[:, 4]))
-    rank = math.ceil((len(rows) + 1) * .95)
-    return float(np.sort(errors)[rank - 1])
+def band(pred, reserve):
+    qs=np.maximum(reserve,pred)
+    med=int(round(qs[len(qs)//2]))
+    # Prefer the narrowest interval spanning 70% predicted mass. If that cannot
+    # fit, choose the 200L window containing the most predicted quantile points.
+    margins=[(qs[i+14]-qs[i],qs[i],qs[i+14]) for i in range(len(qs)-14)]
+    width,lower,upper=min(margins,key=lambda x:(x[0],abs((x[1]+x[2])/2-med)))
+    if math.ceil(upper)-math.floor(lower)>MAX_WIDTH:
+        starts={reserve,max(reserve,med-MAX_WIDTH//2)}
+        for point in qs:
+            starts.update((max(reserve,math.floor(point)),max(reserve,math.ceil(point)-MAX_WIDTH)))
+        lower=min(starts,key=lambda lo:(-int(np.sum((qs>=lo)&(qs<=lo+MAX_WIDTH))),abs(lo+MAX_WIDTH/2-med),lo))
+        upper=lower+MAX_WIDTH
+    lo,hi=max(reserve,math.floor(lower)),math.ceil(upper)
+    return [min(hi,max(lo,med)),lo,hi]
 
 
-def lakh_bounds(q, rows, correction):
-    ret = []
-    for (lo, q25, mid, q75, hi), row in zip(q, rows):
-        b = base(row)
-        ret.append([round(b * math.exp(mid)),
-                    max(b, math.floor(b * math.exp(q25))), math.ceil(b * math.exp(q75)),
-                    max(b, math.floor(b * math.exp(lo-correction))),
-                    math.ceil(b * math.exp(hi+correction))])
-    return np.array(ret)
+def buyer_scores(history,row,years):
+    counts,overall=Counter(),Counter()
+    for year in years:
+        w=.82**(max(years)-year) * (.65 if year==2025 else 1)
+        for old in history[year]:
+            t=old.get("winning_team")
+            if t not in TEAMS: continue
+            overall[t]+=w
+            if row["primary_role"]==old["primary_role"] and row["is_overseas"]==old["is_overseas"]: counts[t]+=w
+    total=sum(overall.values())
+    values=[counts[t]+20*overall[t]/total+1 for t in TEAMS]
+    return [round(v/sum(values),5) for v in values]
 
 
-def buyer_scores(history, row, years):
-    comparable = Counter()
-    overall = Counter()
-    for season in years:
-        weight = (.82 ** (max(years)-season)) * (.65 if season in MEGA else 1)
-        for old in history[season]:
-            team = old["soldTeam"]["shortName"]
-            overall[team] += weight
-            if role(row) == role(old) and flag(row, "isOverseas", "is_overseas") == flag(old, "isOverseas", "is_overseas"):
-                comparable[team] += weight
-    total = sum(overall.values())
-    counts = [comparable[t] + 20 * overall[t] / total + 1 for t in TEAMS]
-    return [round(x/sum(counts), 5) for x in counts]
+def evidence(history,row,last):
+    pool=[p for year,rows in history.items() if year!=2025 for p in rows
+          if p["primary_role"]==row["primary_role"] and p["is_capped"]==row["is_capped"]
+          and p["is_overseas"]==row["is_overseas"] and
+          .65 <= p["base_price_lakhs"]/row["base_price_lakhs"] <= 1.55]
+    buys=[p["sold_price_lakhs"] for p in pool if p["sold_price_lakhs"] is not None]
+    # Factual player inputs and comparable outcomes; this is not a causal explanation.
+    return {"role":row["primary_role"],"group":row["set_code"],"age":row["age"],
+            "overseas":row["is_overseas"],"capped":row["is_capped"],"previous_sale":last,
+            "peer_count":len(pool),"peer_sold":len(buys),
+            "peer_median_lakhs":round(float(np.median(buys))) if buys else None}
 
 
 def backtest(history):
-    fit, cal, test = (2022, 2023), 2024, 2026
-    validation = history[cal]
-    padding = calibrate(price_matrix(history, fit, validation, cal), validation)
-    rows = history[test]
-    price = lakh_bounds(price_matrix(history, fit, rows, test, (2022, 2023, 2024, 2025)), rows, padding)
-    truth = np.array([sold(r) for r in rows])
-    n = len(rows)
-    def hits(lo, hi):
-        return int(np.sum((price[:,lo] <= truth) & (truth <= price[:,hi])))
-    team_rank = []
-    for row in rows:
-        scores = buyer_scores(history, row, (2022, 2023, 2024, 2025))
-        order = sorted(range(len(TEAMS)), key=lambda i: (-scores[i], TEAMS[i]))
-        team_rank.append(order.index(TEAMS.index(row["soldTeam"]["shortName"])) + 1)
-    return {"season":test, "price_fit_seasons":list(fit), "calibration_season":cal, "n_sold":n,
-            "typical_hits":hits(1,2), "wide_hits":hits(3,4),
-            "typical_median_width_lakhs":float(np.median(price[:,2]-price[:,1])),
-            "wide_median_width_lakhs":float(np.median(price[:,4]-price[:,3])),
-            "median_absolute_error_lakhs":float(np.median(abs(price[:,0]-truth))),
-            "base_median_absolute_error_lakhs":float(np.median(abs(np.array([base(r) for r in rows])-truth))),
-            "historical_team_top1_hits":team_rank.count(1),
-            "historical_team_top3_hits":sum(r<=3 for r in team_rank)}
+    years=(2023,2024,2025)
+    rows=history[2026]
+    prob,pred,_=fit(history,years,2026,rows)
+    y=np.array([r["sold_price_lakhs"] is not None for r in rows])
+    ps=[band(p,r["base_price_lakhs"]) for p,r in zip(pred,rows)]
+    sold_pairs=[(r["sold_price_lakhs"],p) for r,p in zip(rows,ps) if r["sold_price_lakhs"] is not None]
+    flags=prob<UNSOLD_BELOW
+    likely=prob>=SOLD_ABOVE
+    return {"season":2026,"n_shortlisted":len(rows),"n_sold":int(y.sum()),
+            "band_hits":sum(lo<=actual<=hi for actual,(_,lo,hi) in sold_pairs),
+            "band_median_width_lakhs":int(np.median([p[2]-p[1] for _,p in sold_pairs])),
+            "likely_unsold_calls":int(flags.sum()),"likely_unsold_correct":int((flags & ~y).sum()),
+            "likely_sold_calls":int(likely.sum()),"likely_sold_correct":int((likely & y).sum()),
+            "sale_roc_auc":round(roc_auc_score(y,prob),3),
+            "sale_average_precision":round(average_precision_score(y,prob),3),
+            "sale_brier":round(brier_score_loss(y,prob),3)}
 
 
 def main():
-    parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--html-cache", type=Path, help="Optional directory containing 2022.html through 2026.html")
-    args = parser.parse_args()
-    history = {year: fetch_rows(year, args.html_cache) for year in YEARS}
-    with (ROOT / "data/players_2027_shortlist.csv").open(newline="") as f:
-        target = list(csv.DictReader(f))
-    fit = YEARS[:-1]
-    cal = history[2026]
-    correction = calibrate(price_matrix(history, fit, cal, 2026), cal)
-    result = lakh_bounds(price_matrix(history, fit, target, 2027, YEARS), target, correction)
-    forecasts = {}
-    for row, bounds in zip(target, result.tolist()):
-        lot = str(int(row["lot_number"]))
-        if lot in forecasts:
-            raise ValueError(f"Duplicated lot {lot}")
-        forecasts[lot] = {"name":row["full_name"], "base":base(row), "price":bounds,
-                          "team_prior":buyer_scores(history, row, YEARS)}
-    output = {"version":"2027-preauction-v1", "teams":list(TEAMS), "backtest":backtest(history),
-              "production_price_fit_seasons":list(fit), "production_calibration_season":2026,
-              "history_counts":{y:len(r) for y,r in history.items()}, "sources":SOURCES, "lots":forecasts}
-    dest = ROOT / "frontend/src/data/auction_forecasts_2027.json"
-    dest.write_text(json.dumps(output, ensure_ascii=False, separators=(",",":"))+"\n")
-    print(json.dumps({**output["backtest"], "forecast_lots":len(forecasts), "history":output["history_counts"]}, indent=2))
+    parser=argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--cache",type=Path,help="Local official .txt/.html extracts")
+    args=parser.parse_args()
+    history=load_outcomes(args.cache)
+    with (ROOT/"data/players_2027_shortlist.csv").open(newline="") as f:
+        target=[normalize_row(row) for row in csv.DictReader(f)]
+    years=tuple(history)
+    prob,pred,last=fit(history,years,2027,target)
+    forecasts={}
+    for row,p,q,previous in zip(target,prob,pred,last):
+        key=str(row["lot_number"])
+        if key in forecasts: raise ValueError(f"Duplicated lot {key}")
+        forecasts[key]={"name":row["full_name"],"base":row["base_price_lakhs"],
+                        "band":band(q,row["base_price_lakhs"]),"sale_score":round(float(p),4),
+                        "team_prior":buyer_scores(history,row,years),"reason":evidence(history,row,previous)}
+    output={"version":"2027-preauction-v2","teams":list(TEAMS),"backtest":backtest(history),
+            "max_width_lakhs":MAX_WIDTH,"unsold_below":UNSOLD_BELOW,"sold_above":SOLD_ABOVE,
+            "sources":{"results":SOURCES,"shortlists":PDF},"lots":forecasts}
+    (ROOT/"frontend/src/data/auction_forecasts_2027.json").write_text(json.dumps(output,separators=(",",":"),ensure_ascii=False)+"\n")
+    print(output["backtest"])
+    print("Predicted likely unsold",sum(r["sale_score"]<UNSOLD_BELOW for r in forecasts.values()))
 
-
-if __name__ == "__main__":
+if __name__=="__main__":
     main()
