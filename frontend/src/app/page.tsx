@@ -7,6 +7,7 @@ import { LivePodiumHUD } from "@/components/LivePodiumHUD";
 import { FranchiseMatrix } from "@/components/FranchiseMatrix";
 import { ScarcityRadar } from "@/components/ScarcityRadar";
 import { SquadViewer } from "@/components/SquadViewer";
+import { AuctionPredictions } from "@/components/AuctionPredictions";
 import { OperatorConsole } from "@/components/OperatorConsole";
 import { ReplayControls } from "@/components/ReplayControls";
 import { formatINR } from "@/lib/format";
@@ -28,7 +29,7 @@ export default function WarRoomPage() {
     commands,
   } = useAuctionStream("RCB");
 
-  const [tab, setTab] = useState<"matrix" | "squad" | "scarcity">("matrix");
+  const [tab, setTab] = useState<"matrix" | "squad" | "scarcity" | "predictions">("matrix");
   const [nameInput, setNameInput] = useState("");
   const [editingName, setEditingName] = useState(false);
 
@@ -319,8 +320,21 @@ export default function WarRoomPage() {
               >
                 Scarcity Radar &amp; 282-Player Pool
               </button>
+              <button
+                onClick={() => setTab("predictions")}
+                className={`rounded-lg px-3 py-1.5 text-xs font-semibold transition ${
+                  tab === "predictions"
+                    ? "bg-emerald-600 text-white"
+                    : "bg-slate-900 text-slate-400 hover:text-slate-200"
+                }`}
+              >
+                Auction Predictions
+              </button>
             </div>
 
+            {state && tab === "predictions" && (
+              <AuctionPredictions players={players} franchises={state.franchises} />
+            )}
             {state && tab === "matrix" && (
               <FranchiseMatrix
                 franchises={state.franchises}
