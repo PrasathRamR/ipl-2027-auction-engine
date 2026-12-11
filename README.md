@@ -2,7 +2,7 @@
 
 Real-time franchise war-room analytics engine, MILP squad/budget optimizer, and event-sourced live feed-in platform built for the **TATA IPL 2027 Mini-Auction** (December 16, 2026 — ITC Grand Goa).
 
-## Key Capabilities
+## Key Capabilitie
 
 - **Event-Sourced Live Feed-In Data Model**: Append-only immutable `auction_events` log with deterministic replay, `EVENT_VOIDED` / `EVENT_CORRECTED` rollback, semantic deduplication, and source-priority conflict resolution (`Operator Console P100 > Replay Simulator P80 > External API/Webhook P50`).
 - **IPL 2027 Rules Engine**: Externalized configuration (`data/ipl_2027_config.json`) enforcing ₹130 Cr cap, 18–25 squad size, max 8 overseas players, no RTM, bid increment slabs, and mandatory 18-slot minimum-purse reservation (`MaxLegalBid`).
