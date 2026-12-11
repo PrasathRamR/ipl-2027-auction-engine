@@ -55,3 +55,21 @@ Replace any of these files in `data/` and trigger `POST /api/replay/reset?reseed
 - `data/ipl_2027_config.json` — Purse cap, increment slabs, squad caps, archetype targets
 - `data/franchises_2027.json` — 10 franchises' retained spend, remaining purse, retained counts, venue profiles
 - `data/players_2027_shortlist.csv` — Official shortlisted players, sets, base prices, archetypes, and T20 phase metrics
+
+## Pre-auction forecasts
+
+Open **Auction Predictions** in the war room. Every official 2027 shortlisted lot has a typical and a wider sale-price interval. Both are conditional on a sale; there is no sale probability estimate because the training feed contains successful auctions, not a complete set of unsold outcomes. Price bands are pre-auction forecasts, not live bids. The app shows actual outcomes once known.
+
+The price model fits gradient-boosted quantiles of log(sale price / reserve) using reserve, role, capped/overseas status, auction format, and earlier observed purchases of the same player. It excludes invalid historical records and never uses a same-season result as an input. It applies split-conformal padding for a nominal 95% wider range, which does not guarantee 95% coverage across auction seasons. For production, price fitting uses 2022–2025 records and calibration uses 2026. The displayed historical check fits on 2022–2023, calibrates on 2024 and evaluates 2026; 2025 is used only for pre-existing price history and historical team preferences during that evaluation. Official annual sold lists are linked in the forecast artifact.
+
+Team rankings combine a learned historical buying prior with current role gaps and affordability. They exclude teams without an eligible slot or legal bid at reserve. The per-team band is the affordable portion of the typical market band, not a separately trained team price. Winning bidders are not the same as all interested teams. Historical winner hit rates apply to the historical prior alone, not the live ranking.
+
+To regenerate (Python 3.12 recommended):
+
+```bash
+python -m pip install numpy==2.5.5 scipy==1.18.1 scikit-learn==1.8.0
+python data/train_auction_forecast.py
+cd frontend && node --disable-warning=ExperimentalWarning --experimental-strip-types --test tests/forecast.test.mjs
+```
+
+The generated JSON is served by `GET /api/forecasts`. Refresh it if the official shortlist changes; the UI will not apply a known player's forecast to a replacement lot or changed reserve.
