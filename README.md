@@ -73,3 +73,42 @@ cd frontend && node --experimental-strip-types --test tests/forecast.test.mjs
 ```
 
 Source links and backtest statistics are available at `GET /api/forecasts`. Regenerate if the official shortlist changes; the app rejects a forecast if a lot’s name or reserve no longer matches.
+
+## IPL 2027 final results and bids
+
+Open **Official Auction Results** in the War Room or navigate directly to
+`/auction-results`. Filter by final outcome, shortlist set, or participating
+franchise, and expand a sold player's bid history to see the bidder and
+amount at each recorded step. The same read-only snapshot is available at
+`GET /api/auction-results`. It does not seed or modify the multiplayer,
+operator, forecast, or simulation state.
+
+- **Official outcomes:** 295 lots from the final IPL shortlist, 68 sold,
+  227 unsold, ₹223.25 crore spent. Unsold includes any player who was not
+  bought, whether or not they were called. The final shortlist resolves
+  Tawhid Hridoy's missing lot number and nationality in the results feed.
+- **Bid histories:** CricTracker's player-by-player records are ordered
+  oldest to newest and matched to the official reserve, winning team, and
+  winning amount. Two reserve-price sales with missing tracker rows use the
+  official winning bid and contemporary reporting that all 40 reserve-price
+  sales had one accepted bid. One duplicated Mahli Beardman row was removed.
+  Alternate reported counts for Trent Boult, Nehal Wadhera, and Vikalp Tiwari
+  are noted in the UI. The 1,058 displayed bids are not an official bid count.
+- **Coverage limit:** These are per-player bid sequences, not a fully
+  timestamped auction replay. Shortlist sets are not proof that a player
+  came up in that order; repeated calls and accelerated-stage timing are
+  not inferred.
+
+To rebuild from saved source exports, run:
+
+```sh
+python data/import_auction_results_2027.py sold.json unsold.json histories.json
+cd frontend && node --experimental-strip-types --test tests/*.test.mjs
+```
+
+The first two files are the JSON payloads from
+`https://www.iplt20.com/api/bff/auction/2027/{sold,unsold}`. The third is
+an array of `[name, providerId, winnerCode, reserveLakhs, winningLakhs, rows]`,
+where each bid row is `[teamCode, priceLakhs, soldFlag, rtmFlag]`, in the
+tracker's reported order from oldest to newest. Source links are preserved
+in the checked-in snapshot.

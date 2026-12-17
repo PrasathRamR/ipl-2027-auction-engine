@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import type { FranchiseStateView, PlayerView } from "@/types/auction";
 import { matchForecast, predictedOutcome, shortlist, type AuctionForecast, type LotForecast } from "@/lib/engine/forecast";
 import { ARCHETYPE_LABELS, formatINR } from "@/lib/format";
@@ -71,6 +72,7 @@ export function AuctionPredictions({ players, franchises }: {
       <div>
         <h2 className="text-lg font-semibold">Auction Predictions</h2>
         <p className="mt-1 text-xs text-slate-300">Every price range is at most ₹2 crore wide and assumes the player sells. “Likely unsold” means the model expects no purchase, including players who may not be called. Team fits rank live role gaps first. Only legal bidders with a matching gap are shown; previous teams get no preference.</p>
+        <p className="mt-1 text-xs text-slate-400">This view uses the live war-room state, including simulations. <Link className="text-sky-300 underline" href="/auction-results">View official results and bid histories</Link>.</p>
       </div>
       <details className="rounded-lg bg-slate-950 p-3 text-xs text-slate-300">
         <summary className="cursor-pointer font-semibold">Read the {bt.season} backtest</summary>

@@ -1,6 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
+import Link from "next/link";
 import { Shield, Wifi, WifiOff } from "lucide-react";
 import { useAuctionStream } from "@/hooks/useAuctionStream";
 import { LivePodiumHUD } from "@/components/LivePodiumHUD";
@@ -330,6 +331,9 @@ export default function WarRoomPage() {
               >
                 Auction Predictions
               </button>
+              <Link href="/auction-results" className="rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-sky-300 hover:text-sky-100">
+                Official Auction Results
+              </Link>
             </div>
 
             {state && tab === "predictions" && (
