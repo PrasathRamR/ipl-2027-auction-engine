@@ -76,10 +76,15 @@ Source links and backtest statistics are available at `GET /api/forecasts`. Rege
 
 ## IPL 2027 final results and bids
 
-Open **Official Auction Results** in the War Room or navigate directly to
-`/auction-results`. Filter by final outcome, shortlist set, or participating
-franchise, and expand a sold player's bid history to see the bidder and
-amount at each recorded step. The same read-only snapshot is available at
+The War Room home dashboard opens in **Official Results** mode, with sold and
+unsold counts, total spend, top sale, and the ten franchises' closing purses,
+squad counts, and auction purchases. The team figures are from the
+[official IPL teams page](https://www.iplt20.com/auction/2027/teams) and purchase
+counts and spends reconcile to the sold-player list. Filter the embedded
+player table by final outcome, shortlist set, or participating franchise, and
+expand any sold player's bids. The table also has a standalone
+`/auction-results` URL. **Live & Replay** (`/war-room/live`) retains the
+multiplayer session, forecasts, operator console and simulator. The same read-only snapshot is available at
 `GET /api/auction-results`. It does not seed or modify the multiplayer,
 operator, forecast, or simulation state.
 
