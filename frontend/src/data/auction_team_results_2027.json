@@ -1,0 +1,95 @@
+{
+  "source": "https://www.iplt20.com/auction/2027/teams",
+  "teams": [
+    {
+      "code": "CSK",
+      "name": "Chennai Super Kings",
+      "purseRemainingLakhs": 1935,
+      "auctionSpendLakhs": 1470,
+      "playersBought": 7,
+      "squadSize": 25,
+      "overseas": 6
+    },
+    {
+      "code": "DC",
+      "name": "Delhi Capitals",
+      "purseRemainingLakhs": 270,
+      "auctionSpendLakhs": 3680,
+      "playersBought": 9,
+      "squadSize": 25,
+      "overseas": 7
+    },
+    {
+      "code": "GT",
+      "name": "Gujarat Titans",
+      "purseRemainingLakhs": 525,
+      "auctionSpendLakhs": 380,
+      "playersBought": 3,
+      "squadSize": 25,
+      "overseas": 7
+    },
+    {
+      "code": "KKR",
+      "name": "Kolkata Knight Riders",
+      "purseRemainingLakhs": 1025,
+      "auctionSpendLakhs": 3140,
+      "playersBought": 8,
+      "squadSize": 25,
+      "overseas": 8
+    },
+    {
+      "code": "LSG",
+      "name": "Lucknow Super Giants",
+      "purseRemainingLakhs": 1680,
+      "auctionSpendLakhs": 3405,
+      "playersBought": 8,
+      "squadSize": 25,
+      "overseas": 6
+    },
+    {
+      "code": "MI",
+      "name": "Mumbai Indians",
+      "purseRemainingLakhs": 15,
+      "auctionSpendLakhs": 3010,
+      "playersBought": 8,
+      "squadSize": 24,
+      "overseas": 7
+    },
+    {
+      "code": "PBKS",
+      "name": "Punjab Kings",
+      "purseRemainingLakhs": 1195,
+      "auctionSpendLakhs": 1265,
+      "playersBought": 7,
+      "squadSize": 25,
+      "overseas": 8
+    },
+    {
+      "code": "RR",
+      "name": "Rajasthan Royals",
+      "purseRemainingLakhs": 135,
+      "auctionSpendLakhs": 2570,
+      "playersBought": 6,
+      "squadSize": 25,
+      "overseas": 8
+    },
+    {
+      "code": "RCB",
+      "name": "Royal Challengers Bengaluru",
+      "purseRemainingLakhs": 965,
+      "auctionSpendLakhs": 450,
+      "playersBought": 5,
+      "squadSize": 25,
+      "overseas": 8
+    },
+    {
+      "code": "SRH",
+      "name": "Sunrisers Hyderabad",
+      "purseRemainingLakhs": 1060,
+      "auctionSpendLakhs": 2955,
+      "playersBought": 7,
+      "squadSize": 25,
+      "overseas": 8
+    }
+  ]
+}

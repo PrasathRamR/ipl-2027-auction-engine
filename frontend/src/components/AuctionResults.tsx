@@ -25,7 +25,7 @@ function BidHistory({ result }: { result: SoldResult }) {
   </details>;
 }
 
-export function AuctionResults({ snapshot }: { snapshot: AuctionResultsSnapshot }) {
+export function AuctionResults({ snapshot, embedded = false }: { snapshot: AuctionResultsSnapshot; embedded?: boolean }) {
   const [query, setQuery] = useState("");
   const [outcome, setOutcome] = useState("");
   const [team, setTeam] = useState("");
@@ -46,8 +46,9 @@ export function AuctionResults({ snapshot }: { snapshot: AuctionResultsSnapshot 
   return (
     <section className="space-y-4 rounded-xl border border-slate-800 bg-slate-900 p-4" aria-label="Official auction results">
       <div>
-        <h1 className="text-xl font-semibold">IPL {snapshot.season} Auction Results</h1>
-        <p className="mt-1 text-sm text-slate-300">{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(snapshot.date))} · {sold.length} sold · {snapshot.players.length - sold.length} unsold · {formatINR(sold.reduce((sum, p) => sum + p.priceLakhs, 0))} spent</p>
+        {embedded ? <h2 className="text-xl font-semibold">Player Results &amp; Bid History</h2>
+          : <h1 className="text-xl font-semibold">IPL {snapshot.season} Auction Results</h1>}
+        {!embedded && <p className="mt-1 text-sm text-slate-300">{new Intl.DateTimeFormat("en-GB", { dateStyle: "long", timeZone: "UTC" }).format(new Date(snapshot.date))} · {sold.length} sold · {snapshot.players.length - sold.length} unsold · {formatINR(sold.reduce((sum, p) => sum + p.priceLakhs, 0))} spent</p>}
         <p className="mt-2 text-xs text-slate-400">Final outcomes come from the IPL. Unsold means no purchase was recorded; it does not mean every player was called. Bid sequences are reported by a separate source ({historyCount}/{sold.length} sales) and cross-checked against the official winner and price. They are not a full broadcast audit.</p>
         <div className="mt-2 flex flex-wrap gap-3 text-xs text-sky-300">
           <a className="underline" href={snapshot.sources.sold}>Official sold list</a>

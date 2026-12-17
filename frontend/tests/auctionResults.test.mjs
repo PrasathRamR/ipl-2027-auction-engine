@@ -54,3 +54,21 @@ test("late additions and multi-team bids are independently visible", () => {
   assert.ok(baker.bids.length > 50);
   assert.deepEqual(new Set(baker.bids.map(([team]) => team)), new Set(["DC", "LSG", "RR"]));
 });
+
+test("War Room totals and franchise cards reconcile against all official purchases", async () => {
+  const { summarizeAuction } = await import("../src/lib/auctionResults.ts");
+  const close = JSON.parse(readFileSync(new URL("../src/data/auction_team_results_2027.json", import.meta.url)));
+  const summary = summarizeAuction(archive.players);
+  assert.deepEqual([summary.sold, summary.unsold, summary.spendLakhs], [68, 227, 22325]);
+  assert.deepEqual([summary.topSale.name, summary.topSale.team, summary.topSale.priceLakhs], ["Matheesha Pathirana", "MI", 2800]);
+  assert.equal(close.teams.length, 10);
+  assert.equal(new Set(close.teams.map(t => t.code)).size, 10);
+  assert.equal(close.teams.reduce((sum, t) => sum + t.purseRemainingLakhs, 0), 8805);
+  for (const t of close.teams) {
+    const buys = summary.purchases.get(t.code);
+    assert.equal(buys.length, t.playersBought, t.code);
+    assert.equal(buys.reduce((sum, p) => sum + p.priceLakhs, 0), t.auctionSpendLakhs, t.code);
+  }
+  const mi = close.teams.find(t => t.code === "MI");
+  assert.deepEqual([mi.purseRemainingLakhs, mi.squadSize, mi.overseas], [15, 24, 7]);
+});
