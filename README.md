@@ -117,3 +117,18 @@ an array of `[name, providerId, winnerCode, reserveLakhs, winningLakhs, rows]`,
 where each bid row is `[teamCode, priceLakhs, soldFlag, rtmFlag]`, in the
 tracker's reported order from oldest to newest. Source links are preserved
 in the checked-in snapshot.
+
+## Forecast evaluation
+
+Open **Forecast vs Results** from the War Room dashboard or go to
+`/forecast-evaluation`. The scorecard compares the frozen forecasts from
+`ca4610713b3cade15b6cc10de9f1b0c1dc73e133` with the official final results.
+It matches lot ID, normalized name, and reserve; unmatched final lots and
+forecasts are listed but not scored. Sale calls keep their original
+thresholds. Price-band coverage and center error are conditional on a sale.
+Team overlap uses the opening squad-fit model, not the live state during
+bidding. No final results feed back into the forecast being evaluated.
+
+To reproduce the baseline, make a clean worktree at the pinned commit, then
+run `node frontend/scripts/freezeForecastAudit.mjs PATH_TO_PINNED_CHECKOUT
+frontend/src/data/forecast_audit_baseline_2027.json` with Node 24.

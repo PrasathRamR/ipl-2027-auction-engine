@@ -26,6 +26,7 @@ export default function WarRoomPage() {
           <nav aria-label="War Room views" className="flex flex-wrap items-center gap-2 text-xs">
             <span aria-current="page" className="rounded-lg bg-emerald-600 px-3 py-2 font-semibold text-white">Official Results</span>
             <a href="#player-results" className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-semibold text-slate-200 hover:text-white">Find a player</a>
+            <Link href="/forecast-evaluation" className="rounded-lg border border-emerald-700 bg-emerald-950 px-3 py-2 font-semibold text-emerald-200 hover:text-white">Forecast vs Results</Link>
             <Link href="/war-room/live" className="rounded-lg border border-slate-700 bg-slate-900 px-3 py-2 font-semibold text-slate-200 hover:text-white">Live &amp; Replay</Link>
           </nav>
         </div>
